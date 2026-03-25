@@ -1,0 +1,80 @@
+================================================================================
+  PLAN DE DESCARGA MASIVA — ECUADOR
+  GENOMMA LAB LATAM Data Platform
+  Generado: 2026-02-25 14-52-20
+================================================================================
+  Servidor   : IBMSQLN1\DynamicsEcuador
+  Base datos : GPECP
+  Driver     : pyodbc
+  Filas total: 70,209,941
+  MB total   : 10519.1
+  Tiempo est.: ~52 min 39 s
+  Tiempo conn: 4.6 s
+--------------------------------------------------------------------------------
+  Tiers: CATALOGO=17  MEDIA=4  GRANDE=1  MASIVA=2
+--------------------------------------------------------------------------------
+
+  ORDEN DE EJECUCIÓN
+--------------------------------------------------------------------------------
+  #    TABLA                                    TIER                FILAS     chunk   pause   timeout          EST.
+--------------------------------------------------------------------------------
+  1    GL00100                                  CATÁLOGO              738     5,000     0.0       120          ~0 s
+  2    RM00106                                  CATÁLOGO              351     5,000     0.0       120          ~0 s
+  3    RM40401                                  CATÁLOGO                9     5,000     0.0       120          ~0 s
+  4    RM00201                                  CATÁLOGO               15     5,000     0.0       120          ~0 s
+  5    RM00101                                  CATÁLOGO              103     5,000     0.0       120          ~0 s
+  6    maeGC_CFParametro                        CATÁLOGO                5     5,000     0.0       120          ~0 s
+  7    maeGC_cfEstado                           CATÁLOGO               21     5,000     0.0       120          ~0 s
+  8    maeGC_cfTipoDocumento                    CATÁLOGO               16     5,000     0.0       120          ~0 s
+  9    maeGC_InvAlmacen                         CATÁLOGO               22     5,000     0.0       120          ~0 s
+  10   maeGC_Marca                              CATÁLOGO               47     5,000     0.0       120          ~0 s
+  11   maeGC_Linea                              CATÁLOGO               10     5,000     0.0       120          ~0 s
+  12   maeGC_cfConcepto                         CATÁLOGO               34     5,000     0.0       120          ~0 s
+  13   maeGC_Producto                           CATÁLOGO              390     5,000     0.0       120          ~0 s
+  14   maeGC_ProductoEquiv                      CATÁLOGO            3,358     5,000     0.0       120          ~0 s
+  15   maeGC_CfListaPrecioCab                   CATÁLOGO              967     5,000     0.0       120          ~0 s
+  16   movGC_CENCOSUDDiferenciaPrecios          CATÁLOGO [NO EXISTE]              —     5,000     0.0       120         < 5 s
+  17   movGC_InvAjusteCab                       CATÁLOGO              270     5,000     0.0       120          ~0 s
+  18   movGC_InvAjusteDet                       CATÁLOGO            4,623     5,000     0.0       120          ~0 s
+  19   movGC_InvAlmacenXLote                    MEDIA              67,656    10,000     0.0       300          ~3 s
+  20   movGC_InvAjusteLoteDet                   MEDIA              25,846    10,000     0.0       300          ~1 s
+  21   RM20101                                  MEDIA             149,963    10,000     0.0       300          ~7 s
+  22   movGC_VtDocumentoVtaCab                  MEDIA             168,489    10,000     0.0       300          ~8 s
+  23   movGC_DocumentoxDistribucion             GRANDE            607,771    20,000     0.1       600         ~27 s
+  24   movGC_VtDocumentoVtaDet                  MASIVA          1,115,122    50,000     0.5      1800         ~50 s
+  25   maeGC_CfListaPrecioDet                   MASIVA         68,064,115    50,000     0.5      1800  ~51 min 03 s
+
+--------------------------------------------------------------------------------
+  LLAMADAS PYTHON — LISTAS PARA COPIAR/PEGAR
+--------------------------------------------------------------------------------
+  # Pegar dentro del loop de download_and_load_table() para ECUADOR
+
+  agent.download_and_load_table("ECUADOR", "dbo.GL00100", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.RM00106", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.RM40401", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.RM00201", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.RM00101", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.maeGC_CFParametro", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.maeGC_cfEstado", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.maeGC_cfTipoDocumento", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.maeGC_InvAlmacen", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.maeGC_Marca", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.maeGC_Linea", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.maeGC_cfConcepto", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.maeGC_Producto", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.maeGC_ProductoEquiv", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.maeGC_CfListaPrecioCab", chunk_size=5000, sample_rows=10_000)
+  # SKIP: dbo.movGC_CENCOSUDDiferenciaPrecios — no existe en ECUADOR
+  agent.download_and_load_table("ECUADOR", "dbo.movGC_InvAjusteCab", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.movGC_InvAjusteDet", chunk_size=5000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.movGC_InvAlmacenXLote", chunk_size=10000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.movGC_InvAjusteLoteDet", chunk_size=10000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.RM20101", chunk_size=10000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.movGC_VtDocumentoVtaCab", chunk_size=10000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.movGC_DocumentoxDistribucion", chunk_size=20000, sample_rows=10_000)
+  agent.download_and_load_table("ECUADOR", "dbo.movGC_VtDocumentoVtaDet", chunk_size=50000, sample_rows=10_000)  # ⚠ MASIVA — monitorear RAM / ejecutar en horario bajo
+  agent.download_and_load_table("ECUADOR", "dbo.maeGC_CfListaPrecioDet", chunk_size=50000, sample_rows=10_000)  # ⚠ MASIVA — monitorear RAM / ejecutar en horario bajo
+
+================================================================================
+  FIN DEL PLAN
+================================================================================

@@ -1,0 +1,12 @@
+# Core dependencies (funcionales con Python 3.13)
+reflex==0.4.9
+snowflake-connector-python==3.7.0
+pandas>=2.2.0
+sqlalchemy==2.0.25
+python-dotenv==1.0.0
+tenacity==8.2.3
+pyarrow>=15.0.0
+
+# SQL Server drivers (requieren Python 3.10-3.12)
+pyodbc==5.1.0
+pymssql==2.2.8

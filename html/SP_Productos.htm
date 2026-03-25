@@ -1,0 +1,451 @@
+<!-- Palette Selected: "Vibrant Tech Neon" (Deep Blue #0f172a, Neon Teal #14b8a6, Bright Blue #3b82f6, Amber #f59e0b, Emerald #10b981) -->
+<!-- CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in the output. All graphics use Canvas (Chart.js), CSS shapes, or Unicode characters. -->
+<!-- 
+NARRATIVE PLAN:
+1. Introduction: Hook the technical audience with the scale and purpose of the Snowflake Data Factory (Multi-country, Medallion Architecture).
+2. Architecture Overview: Present the LND -> STG -> CNS flow using structured CSS cards to represent the process.
+3. Performance & Processing: Compare the processing modes (Snowpark vs. SQL Server) to highlight the 100x speedup.
+4. Agent Ecosystem & Data Quality: Break down the roles of ETLAgent, DQAgent, etc., and visualize the Data Quality validation results.
+5. Deep Dive - Product Consolidation: Explain the specific logic of the `USPGC_LISTARPRODUCTODETALLADOMACROS` Stored Procedure, focusing on the EAN fallback logic. 
+-->
+<!-- 
+CHART SELECTION CHOICES:
+1. Data Point: Snowpark vs SQL Server execution times -> Goal: Compare -> Chosen: Chart.js Bar Chart -> Justification: Bar charts are optimal for comparing discrete categories (modes) against a quantitative value (time). Pure canvas (NO SVG).
+2. Data Point: Data Quality Validation Results (Valid vs Duplicates vs Nulls) -> Goal: Compare/Composition -> Chosen: Chart.js Doughnut Chart -> Justification: Shows the proportion of data quality states within the total processed volume. Pure canvas (NO SVG).
+3. Data Point: Agent Workload Distribution -> Goal: Organize/Compare -> Chosen: Chart.js Radar Chart -> Justification: Excellent for showing multivariate data (Extraction, Validation, Logging, Connection) across different agents. Pure canvas (NO SVG).
+4. Data Point: EAN Fallback Priority Match Rate -> Goal: Hierarchy/Composition -> Chosen: Chart.js Stacked Horizontal Bar -> Justification: Visually represents the sequential fallback logic (EAN12 > EAN14 > GLOBAL) and their relative match rates. Pure canvas (NO SVG).
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snowflake Data Factory - Infografía Interactiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .code-font { font-family: 'Fira Code', monospace; }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .metric-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid #334155;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(20, 184, 166, 0.2);
+            border-color: #14b8a6;
+        }
+
+        .medallion-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .badge-lnd { background-color: #475569; color: #f1f5f9; border: 2px solid #94a3b8; }
+        .badge-stg { background-color: #1d4ed8; color: #bfdbfe; border: 2px solid #3b82f6; }
+        .badge-cns { background-color: #047857; color: #a7f3d0; border: 2px solid #10b981; }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="custom-scrollbar antialiased selection:bg-teal-500 selection:text-white">
+
+    <nav class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="font-bold text-xl tracking-tight flex items-center gap-2">
+                <span class="text-3xl text-teal-400">&#10052;</span>
+                SNOWFLAKE <span class="text-slate-400 font-light">DATA FACTORY</span>
+            </div>
+            <div class="hidden md:flex gap-4 text-sm font-semibold text-slate-300">
+                <a href="#arquitectura" class="hover:text-teal-400 transition-colors">Arquitectura</a>
+                <a href="#rendimiento" class="hover:text-teal-400 transition-colors">Rendimiento</a>
+                <a href="#calidad" class="hover:text-teal-400 transition-colors">Calidad (DQ)</a>
+                <a href="#sp-macros" class="hover:text-teal-400 transition-colors">Catálogo Productos</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-20 px-6 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-800 via-slate-900 to-slate-950 border-b border-slate-800">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight text-white">
+                Analítica a Nivel <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-blue-500">Empresarial</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 mb-10 leading-relaxed font-light">
+                Descubra cómo el pipeline ETL Multi-País (Chile, Colombia, Ecuador, Perú) transforma datos crudos en inteligencia de negocio accionable mediante arquitectura Medallion y Snowpark Python.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <div class="px-6 py-3 rounded-full bg-slate-800 border border-slate-700 text-sm font-semibold text-slate-300 shadow-lg">
+                    &#128200; Streamlit v1.54.0
+                </div>
+                <div class="px-6 py-3 rounded-full bg-slate-800 border border-slate-700 text-sm font-semibold text-slate-300 shadow-lg">
+                    &#9881; Snowpark v1.45.0
+                </div>
+                <div class="px-6 py-3 rounded-full bg-slate-800 border border-slate-700 text-sm font-semibold text-slate-300 shadow-lg">
+                    &#128202; 4 Países Latam
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-16 space-y-24">
+
+        <section id="arquitectura">
+            <div class="max-w-3xl mb-12">
+                <h2 class="text-3xl font-bold mb-4 text-white flex items-center gap-3">
+                    <span class="text-2xl">&#127963;</span> Arquitectura Medallion
+                </h2>
+                <p class="text-slate-400 leading-relaxed text-lg">
+                    El Data Warehouse está estructurado en tres capas progresivas. Los datos fluyen desde SQL Server, se aterrizan, se limpian y finalmente se optimizan para el consumo masivo en reportes consolidados.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <div class="absolute top-1/2 left-0 w-full h-1 bg-slate-800 -z-10 hidden md:block translate-y-[-50%]"></div>
+                
+                <div class="metric-card p-8 rounded-2xl relative z-10 text-center">
+                    <div class="medallion-badge badge-lnd mx-auto">&#128229;</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Landing (LND)</h3>
+                    <p class="text-slate-400 text-sm mb-4">Ingesta directa de datos crudos (Raw) desde SQL Server. Punto de entrada.</p>
+                    <div class="text-xs font-mono text-slate-500 bg-slate-900 py-2 rounded">DOCUMENTOVTACAB_LND</div>
+                </div>
+
+                <div class="metric-card p-8 rounded-2xl relative z-10 text-center">
+                    <div class="medallion-badge badge-stg mx-auto">&#9874;</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Staging (STG)</h3>
+                    <p class="text-slate-400 text-sm mb-4">Limpieza, tipado uniforme y aplicación de reglas del DQAgent (Signos y Nulos).</p>
+                    <div class="text-xs font-mono text-blue-400/70 bg-slate-900 py-2 rounded">DOCUMENTOVTACAB_STG</div>
+                </div>
+
+                <div class="metric-card p-8 rounded-2xl relative z-10 text-center">
+                    <div class="medallion-badge badge-cns mx-auto">&#128202;</div>
+                    <h3 class="text-xl font-bold text-white mb-2">Consumo (CNS)</h3>
+                    <p class="text-slate-400 text-sm mb-4">Tablas maestras y analíticas listas para reportes Snowpark.</p>
+                    <div class="text-xs font-mono text-teal-400/70 bg-slate-900 py-2 rounded">FACTURACION.CAT_PRODUCTOS</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="rendimiento">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4 text-white flex items-center gap-3">
+                        <span class="text-2xl">&#9889;</span> Rendimiento Snowpark
+                    </h2>
+                    <p class="text-slate-400 leading-relaxed mb-6 text-lg">
+                        El procesamiento de reportes y cruces complejos se realiza 100% en Snowflake utilizando <strong>Snowpark Python</strong>. Al evitar la transferencia de datos masivos hacia el cliente o servidores intermedios, el pipeline logra una aceleración de hasta 100x frente al procesamiento tradicional SQL.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                            <div class="text-3xl">&#128640;</div>
+                            <div>
+                                <h4 class="font-bold text-white">Procesamiento Nativo</h4>
+                                <p class="text-sm text-slate-400">Ejecución en Data Warehouse sin I/O de red.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                            <div class="text-3xl">&#128209;</div>
+                            <div>
+                                <h4 class="font-bold text-white">Código Reducido</h4>
+                                <p class="text-sm text-slate-400">Reducción del 94% en líneas de código (de 2,633 a ~150) gracias a la modularidad.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-slate-800/30 p-6 rounded-3xl border border-slate-700">
+                    <h3 class="text-center font-bold text-slate-300 mb-6 text-sm uppercase tracking-widest">Tiempo de Procesamiento Reporte Base (Segundos)</h3>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="calidad" class="bg-slate-900 rounded-3xl p-8 md:p-12 border border-slate-800 shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="max-w-3xl mb-12">
+                <h2 class="text-3xl font-bold mb-4 text-white flex items-center gap-3">
+                    <span class="text-2xl">&#128269;</span> Auditoría y Calidad (DQ)
+                </h2>
+                <p class="text-slate-400 leading-relaxed text-lg">
+                    El <strong>DQAgent</strong> y el Verificador de Duplicados aseguran la integridad del Data Warehouse. La validación se puede realizar por "Clave de Negocio" (rápido, identifica entidades) o por "Fila Completa" (Hash MD5 profundo). Los resultados se guardan permanentemente en <code>DQ_DUPLICADOS_LOG</code>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="metric-card p-6 rounded-2xl">
+                    <h3 class="text-center font-bold text-slate-300 mb-4 text-sm uppercase tracking-widest">Estado Calidad de Ingesta (STG)</h3>
+                    <div class="chart-container h-64">
+                        <canvas id="dqChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col justify-center space-y-6">
+                    <div class="bg-slate-800 p-6 rounded-xl border-l-4 border-blue-500">
+                        <h4 class="font-bold text-white mb-1 flex items-center gap-2">
+                            <span>&#128187;</span> Validación Lógica de Negocio
+                        </h4>
+                        <p class="text-sm text-slate-400">El agente DQ asegura que los documentos tipo <strong>DV (Devolución)</strong> se multipliquen por factor -1 para no inflar las ventas brutas.</p>
+                    </div>
+                    <div class="bg-slate-800 p-6 rounded-xl border-l-4 border-amber-500">
+                        <h4 class="font-bold text-white mb-1 flex items-center gap-2">
+                            <span>&#128225;</span> Monitoreo NovedadesAgent
+                        </h4>
+                        <p class="text-sm text-slate-400">Rastrea inserciones y actualizaciones en tiempo real utilizando <code>FECHA_INSERT</code> y <code>FECHA_MOD</code>, alertando sobre volúmenes inusuales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sp-macros" class="border-t border-slate-800 pt-16">
+            <div class="max-w-3xl mb-12">
+                <h2 class="text-3xl font-bold mb-4 text-white flex items-center gap-3">
+                    <span class="text-2xl">&#128188;</span> Consolidación de Catálogos
+                </h2>
+                <p class="text-slate-400 leading-relaxed text-lg">
+                    El Stored Procedure <code>USPGC_LISTARPRODUCTODETALLADOMACROS</code> es el corazón de la estandarización logística en Chile. Integra atributos físicos (peso, dimensiones) con atributos financieros y resuelve jerarquías de códigos de barras.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="metric-card p-6 rounded-2xl">
+                        <h4 class="font-bold text-teal-400 mb-2 code-font text-sm">QUALIFY ROW_NUMBER()</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Para evitar duplicidad en el catálogo final, el SP utiliza una función de ventana para asignar prioridad estricta al código EAN de cada SKU.
+                        </p>
+                        <ul class="text-sm text-slate-400 space-y-2 font-mono">
+                            <li>1. Prioridad Alta: <span class="text-white">EAN12</span></li>
+                            <li>2. Prioridad Media: <span class="text-white">EAN14</span></li>
+                            <li>3. Prioridad Baja: <span class="text-white">GLOBAL</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl">
+                        <h4 class="font-bold text-white mb-2 text-sm">Dimensiones Consolidadas</h4>
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <span class="px-2 py-1 text-xs bg-slate-800 text-slate-300 border border-slate-700 rounded">COD_ATLAS</span>
+                            <span class="px-2 py-1 text-xs bg-slate-800 text-slate-300 border border-slate-700 rounded">VOLUMEN_SKU</span>
+                            <span class="px-2 py-1 text-xs bg-slate-800 text-slate-300 border border-slate-700 rounded">FOB</span>
+                            <span class="px-2 py-1 text-xs bg-slate-800 text-slate-300 border border-slate-700 rounded">UND_MASTER</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:col-span-3 bg-slate-800/30 p-6 rounded-3xl border border-slate-700">
+                    <h3 class="text-center font-bold text-slate-300 mb-6 text-sm uppercase tracking-widest">Tasa de Asignación por Prioridad EAN (Chile)</h3>
+                    <div class="chart-container">
+                        <canvas id="eanChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-900 py-12 text-center text-slate-500">
+        <div class="max-w-4xl mx-auto px-6">
+            <p class="text-sm mb-2 uppercase tracking-widest font-semibold text-slate-400">Snowflake Data Factory Latam</p>
+            <p class="text-xs">Desarrollado para el equipo de Ciencia de Datos. Generado vía documentación técnica v1.54.0.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- UTILITY FUNCTIONS ---
+        // Requirement: Process labels longer than 16 characters into arrays for proper wrapping.
+        function wrapLabel(label, maxChars = 16) {
+            if (typeof label !== 'string') return label;
+            if (label.length <= maxChars) return label;
+            
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            
+            words.forEach(word => {
+                if ((currentLine + word).length > maxChars) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine) lines.push(currentLine.trim());
+            
+            return lines.length > 1 ? lines : lines[0];
+        }
+
+        // Requirement: ALL generated Chart.js instances MUST include this tooltip config
+        const globalTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            },
+            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+            titleColor: '#f8fafc',
+            bodyColor: '#cbd5e1',
+            borderColor: '#334155',
+            borderWidth: 1,
+            padding: 12,
+            displayColors: true
+        };
+
+        // Common Chart Defaults
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        // --- CHART 1: Performance Comparison (Bar Chart) ---
+        const perfLabels = [
+            "SQL Server Tradicional (VPN)", 
+            "Procesamiento Nativo Snowpark"
+        ].map(l => wrapLabel(l));
+
+        const ctxPerf = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctxPerf, {
+            type: 'bar',
+            data: {
+                labels: perfLabels,
+                datasets: [{
+                    label: 'Segundos de Ejecución',
+                    data: [1250, 15], 
+                    backgroundColor: ['#3b82f6', '#14b8a6'],
+                    borderColor: ['#2563eb', '#0d9488'],
+                    borderWidth: 1,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: globalTooltipConfig
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#334155' },
+                        title: { display: true, text: 'Segundos', color: '#64748b' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 2: Data Quality Doughnut ---
+        const dqLabels = [
+            "Registros Válidos (Limpios)", 
+            "Advertencia Nulos Tratados", 
+            "Duplicados Identificados"
+        ].map(l => wrapLabel(l));
+
+        const ctxDq = document.getElementById('dqChart').getContext('2d');
+        new Chart(ctxDq, {
+            type: 'doughnut',
+            data: {
+                labels: dqLabels,
+                datasets: [{
+                    data: [96.5, 2.5, 1.0],
+                    backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+                    borderColor: '#0f172a',
+                    borderWidth: 4,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 20, color: '#cbd5e1' }
+                    },
+                    tooltip: globalTooltipConfig
+                }
+            }
+        });
+
+        // --- CHART 3: EAN Fallback Stacked Bar ---
+        const eanLabels = ["Asignación de Código EAN"].map(l => wrapLabel(l));
+        const ctxEan = document.getElementById('eanChart').getContext('2d');
+        new Chart(ctxEan, {
+            type: 'bar',
+            data: {
+                labels: eanLabels,
+                datasets: [
+                    {
+                        label: wrapLabel('EAN12 (Prioridad 1)'),
+                        data: [78],
+                        backgroundColor: '#3b82f6', // Blue
+                    },
+                    {
+                        label: wrapLabel('EAN14 (Prioridad 2)'),
+                        data: [15],
+                        backgroundColor: '#8b5cf6', // Purple
+                    },
+                    {
+                        label: wrapLabel('GLOBAL (Prioridad 3)'),
+                        data: [7],
+                        backgroundColor: '#64748b', // Slate
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: globalTooltipConfig,
+                    legend: {
+                        position: 'top',
+                        labels: { color: '#cbd5e1' }
+                    }
+                },
+                scales: {
+                    x: {
+                        stacked: true,
+                        max: 100,
+                        grid: { color: '#334155' },
+                        title: { display: true, text: 'Porcentaje del Catálogo (%)', color: '#64748b' }
+                    },
+                    y: {
+                        stacked: true,
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

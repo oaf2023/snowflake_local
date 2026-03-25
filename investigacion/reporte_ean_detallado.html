@@ -1,0 +1,98 @@
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Auditoría EAN Detallada - Matriz de Integridad</title>
+        <style>
+            body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f4f8; color: #333; margin: 40px; }
+            .container { max-width: 1200px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+            h1 { color: #2c3e50; border-bottom: 5px solid #3498db; padding-bottom: 15px; }
+            .summary-box { display: flex; gap: 20px; margin-bottom: 30px; }
+            .stat-card { flex: 1; padding: 20px; border-radius: 10px; color: white; text-align: center; }
+            .bg-blue { background: #3498db; }
+            .bg-green { background: #27ae60; }
+            .bg-red { background: #e74c3c; }
+            .bg-grey { background: #95a5a6; }
+            table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+            th, td { padding: 15px; border: 1px solid #dee2e6; text-align: center; }
+            th { background: #f8f9fa; color: #495057; }
+            .val-aceptado { color: #27ae60; font-weight: bold; background: #e8f5e9; }
+            .val-rechazado { color: #e74c3c; font-weight: bold; background: #fdead1; }
+            .total-row { font-weight: bold; background: #eef2f7; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Auditoría Detallada EAN: Aceptados vs Rechazados</h1>
+            <p><strong>Fecha Generación:</strong> 2026-03-19 18:16:57</p>
+            <p>Este reporte segmenta la población total de productos de <code>MAEGC_PRODUCTO</code> cruzada con <code>MAEGC_PRODUCTOEQUIV</code>.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th rowspan="2">País</th>
+                        <th colspan="2">PRODUCTOS ACTIVOS</th>
+                        <th colspan="2">PRODUCTOS NO ACTIVOS</th>
+                        <th rowspan="2">TOTAL GENERAL</th>
+                    </tr>
+                    <tr>
+                        <th>Aceptados (Con EAN)</th>
+                        <th>Rechazados (Sin EAN)</th>
+                        <th>Aceptados (Con EAN)</th>
+                        <th>Rechazados (Sin EAN)</th>
+                    </tr>
+                </thead>
+                <tbody>
+    
+            <tr>
+                <td><strong>CHILE</strong></td>
+                <td class="val-aceptado">514</td>
+                <td class="val-rechazado">727</td>
+                <td>27</td>
+                <td>180</td>
+                <td class="total-row">1448</td>
+            </tr>
+        
+            <tr>
+                <td><strong>COLOMBIA</strong></td>
+                <td class="val-aceptado">720</td>
+                <td class="val-rechazado">426</td>
+                <td>6</td>
+                <td>4</td>
+                <td class="total-row">1156</td>
+            </tr>
+        
+            <tr>
+                <td><strong>ECUADOR</strong></td>
+                <td class="val-aceptado">328</td>
+                <td class="val-rechazado">16</td>
+                <td>18</td>
+                <td>32</td>
+                <td class="total-row">394</td>
+            </tr>
+        
+            <tr>
+                <td><strong>PERU</strong></td>
+                <td class="val-aceptado">51</td>
+                <td class="val-rechazado">117</td>
+                <td>14</td>
+                <td>28</td>
+                <td class="total-row">210</td>
+            </tr>
+        
+                </tbody>
+            </table>
+
+            <div style="margin-top: 30px; background: #e9ecef; padding: 20px; border-radius: 8px;">
+                <h3>Definiciones:</h3>
+                <ul>
+                    <li><strong>Aceptados:</strong> Productos que poseen una equivalencia de tipo EAN12, EAN13, EAN14 o GLOBAL válida para el país.</li>
+                    <li><strong>Rechazados:</strong> Productos que NO tienen ninguna de las equivalencias anteriores, lo que causa campos vacíos en el catálogo final.</li>
+                    <li><strong>Activos:</strong> Registros con <code>EACTIVO = 1</code> en la tabla maestra.</li>
+                </ul>
+            </div>
+        </div>
+    </body>
+    </html>
+    

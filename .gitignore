@@ -1,0 +1,36 @@
+# Credenciales y configuración local
+.env
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Entornos virtuales
+.venv*/
+venv/
+env/
+
+# Datos / archivos generados
+*.csv
+*.bak
+*.log
+
+# Binarios y temporales
+*.msi
+*.exe
+~$*
+
+# Archivos de Word/Office temporales
+~$*.docx
+~$*.xlsx
+
+# IDEs
+.vscode/
+.idea/
+
+# Node
+node_modules/

@@ -1,0 +1,68 @@
+{
+  "_comment": "Configuración multi-país para conexiones SQL Server y Snowflake",
+  "_reference": "Manual Nomenclatura v1.1.0 § 3.2 / AGENTS.MD § 2.3",
+  "CHILE": {
+    "sql": {
+      "server": "IBMSQLN1\\DynamicsChile",
+      "db": "GPCPR",
+      "user_env": "MSSQL_CHILE_USER",
+      "password_env": "MSSQL_CHILE_PASSWORD"
+    },
+    "snowflake": {
+      "database": "DEV_LND",
+      "database_stg": "DEV_STG",
+      "schema_lnd": "_ERP_CHI",
+      "schema_stg": "GNM_CHI",
+      "database_cns": "DEV_CNS_CHI",
+      "schema_cns": "FACTURACION"
+    }
+  },
+  "COLOMBIA": {
+    "sql": {
+      "server": "IBMSQLN1\\DynamicsColombia",
+      "db": "GPCOP",
+      "user_env": "MSSQL_COLOMBIA_USER",
+      "password_env": "MSSQL_COLOMBIA_PASSWORD"
+    },
+    "snowflake": {
+      "database": "DEV_LND",
+      "database_stg": "DEV_STG",
+      "schema_lnd": "_ERP_COL",
+      "schema_stg": "GNM_COL",
+      "database_cns": "DEV_CNS_COL",
+      "schema_cns": "FACTURACION"
+    }
+  },
+  "ECUADOR": {
+    "sql": {
+      "server": "IBMSQLN1\\DynamicsEcuador",
+      "db": "GPECP",
+      "user_env": "MSSQL_ECUADOR_USER",
+      "password_env": "MSSQL_ECUADOR_PASSWORD"
+    },
+    "snowflake": {
+      "database": "DEV_LND",
+      "database_stg": "DEV_STG",
+      "schema_lnd": "_ERP_ECU",
+      "schema_stg": "GNM_ECU",
+      "database_cns": "DEV_CNS_ECU",
+      "schema_cns": "FACTURACION"
+    }
+  },
+  "PERU": {
+    "sql": {
+      "server": "IBMSQLN1\\DynamicsPeru",
+      "db": "GPPER",
+      "user_env": "MSSQL_PERU_USER",
+      "password_env": "MSSQL_PERU_PASSWORD"
+    },
+    "snowflake": {
+      "database": "DEV_LND",
+      "database_stg": "DEV_STG",
+      "schema_lnd": "_ERP_PER",
+      "schema_stg": "GNM_PER",
+      "database_cns": "DEV_CNS_PER",
+      "schema_cns": "FACTURACION"
+    }
+  }
+}

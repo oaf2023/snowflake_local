@@ -1,0 +1,99 @@
+============================================================================
+  AUDITORÍA DE DEPENDENCIAS SP — PERU
+  GENOMMA LAB LATAM Data Platform
+  Ejecutado: 2026-02-25 15-12-08
+============================================================================
+  Servidor  : IBMSQLN1\DynamicsPeru
+  Base datos: GPPER
+  Driver    : pyodbc
+  Versión   : 10.50.6000.34
+  Collation : SQL_Latin1_General_CP1_CI_AS
+  Tiempo    : 18.0s
+----------------------------------------------------------------------------
+  Cobertura : 26/28 objects (93%)  |  Faltantes: 2
+----------------------------------------------------------------------------
+
+  CHECKLIST DE OBJETOS
+----------------------------------------------------------------------------
+  #    OBJETO                                   TIPO       ESTADO   fUsuarioReg   ESQUEMA           FILAS  CREADO
+----------------------------------------------------------------------------
+  1    GL00100                                  TABLA      ✅ OK    ❌ NO          dbo               2,810  2012-09-20
+  2    RM00101                                  TABLA      ✅ OK    ❌ NO          dbo                 198  2012-09-20
+  3    RM00106                                  TABLA      ✅ OK    ❌ NO          dbo                 200  2012-09-20
+  4    RM00201                                  TABLA      ✅ OK    ❌ NO          dbo                   9  2012-09-20
+  5    RM20101                                  TABLA      ✅ OK    ❌ NO          dbo             105,784  2012-09-20
+  6    RM40401                                  TABLA      ✅ OK    ❌ NO          dbo                   9  2012-09-20
+  7    maeGC_CFParametro                        TABLA      ✅ OK    ❌ NO          dbo                   6  2013-05-15
+  8    maeGC_cfConcepto                         TABLA      ✅ OK    ✅ SÍ          dbo                 104  2013-05-15
+  9    maeGC_cfEstado                           TABLA      ✅ OK    ✅ SÍ          dbo                  31  2013-05-15
+  10   maeGC_cfTipoDocumento                    TABLA      ✅ OK    ✅ SÍ          dbo                  13  2013-05-15
+  11   maeGC_InvAlmacen                         TABLA      ✅ OK    ✅ SÍ          dbo                  43  2013-05-15
+  12   maeGC_Linea                              TABLA      ✅ OK    ✅ SÍ          dbo                  12  2013-05-15
+  13   maeGC_Marca                              TABLA      ✅ OK    ✅ SÍ          dbo                  55  2013-05-15
+  14   maeGC_Producto                           TABLA      ✅ OK    ✅ SÍ          dbo                 779  2021-04-01
+  15   maeGC_ProductoEquiv                      TABLA      ✅ OK    ❌ NO          dbo               5,918  2013-05-15
+  16   maeGC_CfListaPrecioCab                   TABLA      ✅ OK    ✅ SÍ          dbo               1,048  2013-06-28
+  17   maeGC_CfListaPrecioDet                   TABLA      ✅ OK    ✅ SÍ          dbo          61,127,100  2013-06-28
+  18   movGC_CENCOSUDDiferenciaPrecios          TABLA      ❌ FALTA N/A           —                     N/A  —
+  19   movGC_DocumentoxDistribucion             TABLA      ✅ OK    ✅ SÍ          dbo             374,361  2013-05-15
+  20   movGC_InvAlmacenXLote                    TABLA      ✅ OK    ✅ SÍ          dbo              73,859  2013-05-15
+  21   movGC_InvAjusteCab                       TABLA      ✅ OK    ✅ SÍ          dbo               2,219  2013-05-15
+  22   movGC_InvAjusteDet                       TABLA      ✅ OK    ❌ NO          dbo               6,789  2013-05-15
+  23   movGC_InvAjusteLoteDet                   TABLA      ✅ OK    ❌ NO          dbo              23,853  2013-05-15
+  24   movGC_VtDocumentoVtaCab                  TABLA      ✅ OK    ✅ SÍ          dbo             109,784  2016-09-26
+  25   movGC_VtDocumentoVtaDet                  TABLA      ✅ OK    ✅ SÍ          dbo           1,140,519  2013-11-06
+  26   uvwLOC_GL20000_GL30000                   VISTA      ✅ OK    N/A           dbo                   N/A  2013-05-17
+  27   uvwLOC_GL11110_GL11111                   VISTA      ❌ FALTA N/A           —                     N/A  —
+  28   ufnMensajeError                          FUNCION    ✅ OK    N/A           dbo                   N/A  2012-11-13
+
+  fUsuarioReg: 14/24 tablas la tienen — 10 SIN LA COLUMNA ❌
+
+----------------------------------------------------------------------------
+  TRAZABILIDAD: STORED PROCEDURES  (11/13 listos)
+----------------------------------------------------------------------------
+
+  ✅  usp_CuentaContraloriaMACROS
+       Deps: 2/2 presentes
+
+  ❌  uspGC_ListarDiferenciaPreciosMACROS
+       Deps: 2/3 presentes
+       ✗ FALTA: movGC_CENCOSUDDiferenciaPrecios
+
+  ✅  uspGC_ListarClientesMACROS
+       Deps: 2/2 presentes
+
+  ✅  uspGC_ListarFillRateXClienteProductoMACROS
+       Deps: 4/4 presentes
+
+  ✅  uspGC_ListarProductoDetalladoMACROS
+       Deps: 4/4 presentes
+
+  ✅  uspGC_ListarStockXAlmacenLoteMACROS
+       Deps: 5/5 presentes
+
+  ✅  uspGC_ObtenerPrecioListaMACROS
+       Deps: 4/4 presentes
+
+  ✅  usp_ReporteCarteraMACROS
+       Deps: 3/3 presentes
+
+  ✅  uspLOC_RptLibroDiarioMACROS
+       Deps: 2/2 presentes
+
+  ❌  uspLOC_RptLibroMayorMACROS
+       Deps: 2/3 presentes
+       ✗ FALTA: uvwLOC_GL11110_GL11111
+
+  ✅  uspGC_RptReporteUnicoDeVentasMACROS
+       Deps: 12/12 presentes
+
+  ✅  uspGC_RptReporteUnicoDeVentasMercadoMACROS
+       Deps: 6/6 presentes
+
+  ✅  uspGC_RptReporteUnicoDeVentasSellinMACROS
+       Deps: 13/13 presentes
+
+
+============================================================================
+  FIN DEL REPORTE
+============================================================================

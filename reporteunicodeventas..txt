@@ -1,0 +1,271 @@
+USE [GPCPR]
+GO
+/****** Object:  StoredProcedure [dbo].[uspGC_RptReporteUnicoDeVentasMACROS]    Script Date: 20/2/2026 12:24:30 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+/*        
+PROYECTO			: GESCOV - VENTAS     
+NOMBRE				: uspGC_RptReporteUnicoDeVentas        
+DESCRIPCIÓN			: Lista documentos de ventas
+PARÁMETROS INPUT	: @fDesde : Fecha de inicio
+					  @fHasta : Fecha de fin
+					  @cCliente : Código de cliente
+					  @cTipoDocumento : Código de tipo de documento
+					  @cConcepto : Código de concepto
+AUTOR				: R.Lazo        
+FECHA CREACIÓN		: 11/10/2012   
+AUTOR				: R.Lazo
+FECHA MODIFICACIÓN	: 26/12/2012
+AUTOR				: R.Lazo
+FECHA MODIFICACIÓN	: 30/04/2013
+AUTOR				: C.Sarmiento
+FECHA MODIFICACIÓN	: 24/ABR/2014
+					  - No se inlcuyen los rebates faturados
+*/    
+ALTER PROC [dbo].[uspGC_RptReporteUnicoDeVentasMACROS]
+@fDesde				DATE,
+@fHasta				DATE
+AS
+	BEGIN
+		SET NOCOUNT ON
+		
+			BEGIN TRY
+			
+				 DECLARE @dValor VARCHAR(50)
+				 DECLARE @oTemporal1 TABLE(cDocumento CHAR(15),
+										   cTipoDocumento CHAR(10),
+										   cCuentaHomologada VARCHAR(80),
+										   cCategoria CHAR(10),
+										   cTipoDistribucion INT,
+										   eGravadoVentas INT)
+				 
+				 DECLARE @oTemporal2 TABLE(cDocumento CHAR(15),
+										   cTipoDocumento CHAR(10),
+										   cCuentaHomologada VARCHAR(80),
+										   cCategoria CHAR(10),
+										   cTipoDistribucion INT,
+										   eGravadoVentas INT)
+										   
+				 DECLARE @oTemporal3 TABLE(cDocumento CHAR(15),
+										   cTipoDocumento CHAR(10),
+										   cCuentaHomologada VARCHAR(80),
+										   cCategoria CHAR(10),
+										   cTipoDistribucion INT,
+										   eGravadoVentas INT)
+										   
+				 DECLARE @oTemporal4 TABLE(cDocumento CHAR(15),
+										   cTipoDocumento CHAR(10),
+										   cCuentaHomologada VARCHAR(80),
+										   cCategoria CHAR(10),
+										   cTipoDistribucion INT,
+										   eGravadoVentas INT)
+				
+				 DECLARE @oTemporal5 TABLE(cDocumento CHAR(15),
+										   cTipoDocumento CHAR(10),
+										   cCuentaHomologada VARCHAR(80),
+										   cCategoria CHAR(10),
+										   cTipoDistribucion INT,
+										   eGravadoVentas INT)
+										   
+				 DECLARE @oTemporal6 TABLE(cDocumento CHAR(15),
+										   cTipoDocumento CHAR(10),
+										   cCuentaHomologada VARCHAR(80),
+										   cCategoria CHAR(10),
+										   cTipoDistribucion INT,
+										   eGravadoVentas INT)					   
+				
+				 
+				 INSERT INTO @oTemporal1
+				(cDocumento,cTipoDocumento,cCuentaHomologada,cCategoria,cTipoDistribucion,eGravadoVentas)
+				(SELECT cDocumento,cTipoDocumento,cCuentaHomologada,cCategoria,cTipoDistribucion,0
+				 FROM movGC_DocumentoxDistribucion (NOLOCK) 
+				 WHERE cTipoDistribucion = 8 AND cCategoria IN ('CVTAG','CVTANG','CVTA'))
+				 
+				 INSERT INTO @oTemporal2
+				(cDocumento,cTipoDocumento,cCuentaHomologada,cCategoria,cTipoDistribucion,eGravadoVentas)
+				(SELECT cDocumento,cTipoDocumento,cCuentaHomologada,cCategoria,cTipoDistribucion,0
+				 FROM movGC_DocumentoxDistribucion (NOLOCK) 
+				 WHERE cTipoDistribucion IN (9,18,19) AND cCategoria IN ('VTASG','VTASNG','DVLSG','DVLSNG','VTAS'))
+				
+				INSERT INTO @oTemporal3
+				(cDocumento,cTipoDocumento,cCuentaHomologada,cCategoria,cTipoDistribucion,eGravadoVentas)
+				(SELECT cDocumento,cTipoDocumento,cCuentaHomologada,cCategoria,cTipoDistribucion,0
+				 FROM movGC_DocumentoxDistribucion (NOLOCK) 
+				 WHERE cTipoDistribucion = 10 AND cCategoria IN ('DSCG','DSCNG','DSC'))
+		
+				 INSERT INTO @oTemporal4
+				(cDocumento,cTipoDocumento,cCuentaHomologada,cCategoria,cTipoDistribucion,eGravadoVentas)
+				(SELECT cDocumento,cTipoDocumento,cCuentaHomologada,cCategoria,cTipoDistribucion,0
+				 FROM movGC_DocumentoxDistribucion (NOLOCK) 
+				 WHERE cTipoDistribucion = 8 AND cCategoria ='CVTA')
+				 
+				 INSERT INTO @oTemporal5
+				(cDocumento,cTipoDocumento,cCuentaHomologada,cCategoria,cTipoDistribucion,eGravadoVentas)
+				(SELECT cDocumento,cTipoDocumento,cCuentaHomologada,cCategoria,cTipoDistribucion,0
+				 FROM movGC_DocumentoxDistribucion (NOLOCK) 
+				 WHERE cTipoDistribucion IN (9,18,19) AND cCategoria = 'VTAS')
+				 
+				 INSERT INTO @oTemporal6
+				(cDocumento,cTipoDocumento,cCuentaHomologada,cCategoria,cTipoDistribucion,eGravadoVentas)
+				(SELECT cDocumento,cTipoDocumento,cCuentaHomologada,cCategoria,cTipoDistribucion,0
+				 FROM movGC_DocumentoxDistribucion (NOLOCK) 
+				 WHERE cTipoDistribucion = 10 AND cCategoria ='DSC')
+				 
+				 UPDATE @oTemporal1 SET eGravadoVentas = 1
+				 WHERE cCategoria IN ('CVTAG','CVTA')
+				
+				 UPDATE @oTemporal2 SET eGravadoVentas = 1
+				 WHERE cCategoria IN ('VTASG','DVLSG','VTAS')
+				 
+				 UPDATE @oTemporal3 SET eGravadoVentas = 1
+				 WHERE cCategoria IN ('DSCG','DSC')
+				 
+				 SELECT @dValor = dValor
+				 FROM maeGC_cfParametro
+				 WHERE cParametro = 'ENT'
+
+				 SELECT A.* INTO #movGC_vtDocumentoVtaCab 
+				 FROM movGC_vtDocumentoVtaCab (NOLOCK) A
+				 WHERE A.cTipoDocumento IN ('FT','DV')
+				 AND NOT A.eDocumentoVtaCab = 'NVO' 
+				 AND A.fEmision BETWEEN @fDesde AND @fHasta
+				 
+				 
+				 SELECT A.* 
+				 INTO #movGC_vtDocumentoVtaDet
+				 FROM movGC_vtDocumentoVtaDet (NOLOCK) A INNER JOIN #movGC_vtDocumentoVtaCab B
+				 ON A.cDocumentoVtaCab = B.cDocumentoVtaCab
+				 AND A.cTipoDocumento = B.cTipoDocumento
+				
+				CREATE INDEX IDX_RESULTADOS_#movGC_vtDocumentoVtaCab ON #movGC_vtDocumentoVtaCab (cDocumentoVtaCab,cTipoDocumento  ASC)
+				CREATE INDEX IDX_RESULTADOS_#movGC_VtDocumentoVtaDet ON #movGC_VtDocumentoVtaDet (cDocumentoVtaCab,cTipoDocumento, cDocumentoVtaDet ASC)
+
+					
+					BEGIN
+		  
+					   SELECT CASE WHEN A.eRebate = 1 THEN 'SI' ELSE 'NO' END AS [Rebate], 
+							CASE WHEN ISNULL(A.eRebateFacturado, 0)=1 THEN 'SI' ELSE 'NO' END AS [Rebate Fact.], 
+							B.dEstado AS 'Estado del documento',
+							(CASE A.eDocumentoVtaCab 
+								WHEN 'ANL' THEN 'SI'
+								ELSE 'NO'
+							END) AS 'Estado anulado',
+							RTRIM(C.dTipoDocumento) AS 'Tipo',
+							RTRIM(G.dConcepto) AS 'Concepto',
+							RTRIM(A.cDireccion) AS 'Codigo',
+							RTRIM(A.dDireccion) AS 'Direccion',
+							RTRIM(A.cSerie) AS 'Serie',
+							RTRIM(A.cCorrelativo) AS 'Correlativo',
+							RTRIM(O.dMarca) AS 'Marca',
+							RTRIM(D.cProducto) AS 'Código de producto',
+							RTRIM(D.dProducto) AS 'Nombre de producto',
+							(CASE WHEN ISNULL(N.cCategoria, 'NIN') = 'NIN' THEN '' ELSE N.cCategoria END) AS 'Categoría',
+							RTRIM(A.cCliente) AS 'Número de cliente',
+							A.dRazonSocial AS 'Nombre de cliente',
+							ISNULL(RTRIM(F.CLASDSCR), '') AS 'Clase del cliente',
+							A.fEmision AS 'Fecha del documento',   
+							A.fEntregaOrden AS 'Fecha Entrega',
+							ISNULL(H.cCuentaHomologada,K.cCuentaHomologada) AS 'Cuenta de Costo de Ventas',
+					        ISNULL(I.cCuentaHomologada,L.cCuentaHomologada) AS 'Cuenta de Ventas',
+							ISNULL(J.cCuentaHomologada,M.cCuentaHomologada) AS 'Cuenta de Descuento',
+							(CASE A.eRebate WHEN 0 THEN (CASE A.cTipoDocumento WHEN 'DV' THEN D.nUnidades * -1 ELSE D.nUnidades END) ELSE 0 END) AS 'Cantidad',			   	
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iSubTotAjuOrg * -1 ELSE D.iSubTotAjuOrg END) AS 'Precio Total Orig',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iSubTotAjuFun * -1 ELSE D.iSubTotAjuFun END) AS 'Precio Total Func',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iTotCostoFun * -1 ELSE D.iTotCostoFun END) AS 'Costo Total',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iPVPAjuOrg * -1 ELSE D.iPVPAjuOrg END) AS 'PVP unit. Orig.',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iPVPAjuFun * -1 ELSE D.iPVPAjuFun END) AS 'PVP unit. Func.',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iTotPVPAjuOrg * -1 ELSE D.iTotPVPAjuOrg END) AS 'PVP unit. Total Orig.',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iTotPVPAjuFun * -1 ELSE D.iTotPVPAjuFun END) AS 'PVP unit. Total Func.',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iCanalAjuOrg * -1 ELSE D.iCanalAjuOrg END) AS 'CANAL unit. Orig.',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iCanalAjuFun * -1 ELSE D.iCanalAjuFun END) AS 'CANAL unit. Func.',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iTotCanalAjuOrg * -1 ELSE D.iTotCanalAjuOrg END) AS 'CANAL Total Orig.',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iTotCanalAjuFun * -1 ELSE D.iTotCanalAjuFun END) AS 'CANAL Total Func.',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iDescAjuOrg * -1 ELSE D.iDescAjuOrg END) AS 'OTROS unit. Orig.',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iDescAjuFun * -1 ELSE D.iDescAjuFun END) AS 'OTROS unit. Func.',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iTotDescAjuOrg * -1 ELSE D.iTotDescAjuOrg END) AS 'OTROS Total Orig.',
+							(CASE A.cTipoDocumento WHEN 'DV' THEN D.iTotDescAjuFun * -1 ELSE D.iTotDescAjuFun END) AS 'OTROS Total Func.',
+							D.iCostoPrmFun AS 'Costo Unitario Func.',
+							ISNULL(A.cDocumentoVtaAnulacion,'') AS 'Doc Anulado',
+							CASE WHEN RTRIM(LTRIM(A.cTipoDocumentoOrg)) = 'OV' THEN LTRIM(RTRIM(ISNULL(A.cDocumentoVtaCabOrg,''))) ELSE '' END AS 'Doc Origen',
+							RTRIM(LTRIM(A.[cOrdenCompraCliente])) AS 'Numero Orden',
+							RTRIM(LTRIM(A.dObservaciones)) AS 'Observaciones'
+							FROM #movGC_vtDocumentoVtaCab A (NOLOCK)
+							INNER JOIN maeGC_cfEstado B (NOLOCK)
+							ON A.eDocumentoVtaCab = B.cEstado AND B.cTabla = 'DV'
+							INNER JOIN maeGC_cfTipoDocumento C (NOLOCK)
+							ON A.cTipoDocumento = C.cTipoDocumento
+							INNER JOIN #movGC_vtDocumentoVtaDet D (NOLOCK)
+							ON A.cDocumentoVtaCab = D.cDocumentoVtaCab
+							AND A.cTipoDocumento = D.cTipoDocumento
+							INNER JOIN RM00101 E (NOLOCK)
+							ON A.cCliente = E.CUSTNMBR
+							LEFT JOIN RM00201 F (NOLOCK)
+							ON E.CUSTCLAS = F.CLASSID
+							INNER JOIN maeGC_cfConcepto G (NOLOCK)
+							ON A.cConcepto = G.cConcepto
+							LEFT JOIN @oTemporal1 H 
+							ON H.cDocumento = D.cDocumentoVtaCab
+							AND H.cTipoDocumento = D.cTipoDocumento
+							AND H.eGravadoVentas = D.eGravadoVentas
+							LEFT JOIN @oTemporal2 I
+							ON I.cDocumento = D.cDocumentoVtaCab
+							AND I.cTipoDocumento = D.cTipoDocumento
+							AND I.eGravadoVentas = D.eGravadoVentas
+							LEFT JOIN @oTemporal3 J
+							ON J.cDocumento = D.cDocumentoVtaCab
+							AND J.cTipoDocumento = D.cTipoDocumento
+							AND J.eGravadoVentas = D.eGravadoVentas
+							LEFT JOIN @oTemporal4 K
+							ON K.cDocumento = D.cDocumentoVtaCab
+						    AND K.cTipoDocumento = D.cTipoDocumento
+						    AND K.eGravadoVentas = D.eGravadoVentas
+						    LEFT JOIN @oTemporal5 L
+						    ON L.cDocumento = D.cDocumentoVtaCab
+						    AND L.cTipoDocumento = D.cTipoDocumento
+						    AND L.eGravadoVentas = D.eGravadoVentas
+						    LEFT JOIN @oTemporal6 M
+						    ON M.cDocumento = D.cDocumentoVtaCab
+						    AND M.cTipoDocumento = D.cTipoDocumento
+						    AND M.eGravadoVentas = D.eGravadoVentas
+						    INNER JOIN maeGC_Producto N (NOLOCK)
+						    ON N.cProducto = D.cProducto
+						    LEFT JOIN maeGC_Marca O (NOLOCK)
+						    ON N.cMarca = O.cMarca 
+					   WHERE A.cTipoDocumento IN ('FT','DV')
+					   AND NOT A.eDocumentoVtaCab = 'NVO' 
+					   AND A.fEmision BETWEEN @fDesde AND @fHasta
+					   
+					   
+					END
+			
+
+				DROP INDEX IDX_RESULTADOS_#movGC_vtDocumentoVtaCab ON #movGC_vtDocumentoVtaCab
+				DROP INDEX IDX_RESULTADOS_#movGC_VtDocumentoVtaDet ON #movGC_vtDocumentoVtaDet
+				DROP TABLE #movGC_vtDocumentoVtaCab
+				DROP TABLE #movGC_vtDocumentoVtaDet
+
+
+			END TRY
+			
+			BEGIN CATCH
+			
+				DECLARE @dError VARCHAR(300)
+				
+				IF(ERROR_NUMBER() = 50000)
+					BEGIN
+						SET @dError = ERROR_MESSAGE()
+					END
+				ELSE
+					BEGIN
+						SET @dError = dbo.ufnMensajeError(ERROR_NUMBER())
+					END
+				RAISERROR(@dError,16,1)
+			
+			END CATCH
+		
+		SET NOCOUNT OFF
+	END

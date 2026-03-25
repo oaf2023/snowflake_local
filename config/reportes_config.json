@@ -1,0 +1,133 @@
+{
+  "_comment": "Configuración de reportes CNS",
+  "reportes": {
+    "👥 Listar Clientes": {
+      "sp": "uspGC_ListarClientesMACROS",
+      "date": false,
+      "target_table": "CTE_CLIENTES",
+      "cns_table": "CAT_CLIENTES",
+      "required_tables": [
+        "RM00101"
+      ],
+      "python_mode": true,
+      "enabled": true
+    },
+    "📦 Listar Productos Detallado": {
+      "sp": "uspGC_ListarProductoDetalladoMACROS",
+      "date": false,
+      "target_table": "INV_PRODUCTO_DET",
+      "cns_table": "CAT_PRODUCTOS",
+      "required_tables": [
+        "MAEGC_PRODUCTO",
+        "MAEGC_PRODUCTOEQUIV",
+        "MAEGC_LINEA",
+        "MAEGC_MARCA"
+      ],
+      "python_mode": true,
+      "enabled": true
+    },
+    "📊 Reporte Único de Ventas": {
+      "sp": "uspGC_RptReporteUnicoDeVentasMACROS",
+      "date": true,
+      "target_table": "VTA_REPORTE_UNICO",
+      "cns_table": "FACTURACION",
+      "required_tables": [
+        "MOVGC_VTDOCUMENTOVTACAB",
+        "MOVGC_VTDOCUMENTOVTADET",
+        "RM00101",
+        "RM00201",
+        "MAEGC_CFESTADO",
+        "MAEGC_CFTIPODOCUMENTO",
+        "MAEGC_CFCONCEPTO",
+        "MAEGC_PRODUCTOEQUIV"
+      ],
+      "python_mode": true,
+      "enabled": true
+    },
+    "📊 Reporte Único de Ventas Sellin": {
+      "sp": "uspGC_RptReporteUnicoDeVentasSellinMACROS",
+      "date": true,
+      "target_table": "VTA_REPORTE_UNICO_SELLIN",
+      "cns_table": "FACTURACION_SELLIN",
+      "required_tables": [
+        "MOVGC_VTDOCUMENTOVTACAB",
+        "MOVGC_VTDOCUMENTOVTADET",
+        "MOVGC_DOCUMENTOXDISTRIBUCION",
+        "RM00101",
+        "RM00201",
+        "MAEGC_CFESTADO",
+        "MAEGC_CFTIPODOCUMENTO",
+        "MAEGC_CFCONCEPTO",
+        "MAEGC_PRODUCTO",
+        "MAEGC_MARCA",
+        "MAEGC_PRODUCTOEQUIV"
+      ],
+      "python_mode": true,
+      "enabled": true
+    },
+    "📋 Lista Stock por Almacén y Lote": {
+      "sp": "uspGC_ListarStockXAlmacenLoteMACROS",
+      "date": false,
+      "target_table": "INV_STOCK_ALMACEN",
+      "cns_table": "INV_STOCK_ALMACEN_CNS",
+      "required_tables": [
+        "MAEGC_INVALMACEN",
+        "MOVGC_INVALMACENXLOTE",
+        "MAEGC_PRODUCTO"
+      ],
+      "python_mode": true,
+      "enabled": true
+    },
+    "💰 Obtener Precio Lista": {
+      "sp": "uspGC_ObtenerPrecioListaMACROS",
+      "date": false,
+      "target_table": "INV_PRECIO_LISTA",
+      "cns_table": "INV_PRECIO_LISTA_CNS",
+      "required_tables": [
+        "MAEGC_CFLISTAPRECIOCAB",
+        "MAEGC_CFLISTAPRECIODET",
+        "RM00101",
+        "MAEGC_PRODUCTO"
+      ],
+      "python_mode": true,
+      "enabled": false
+    },
+    "💵 Reporte Cartera": {
+      "sp": "usp_ReporteCarteraMACROS",
+      "date": true,
+      "target_table": "FIN_CARTERA",
+      "cns_table": "FIN_CARTERA_CNS",
+      "required_tables": [
+        "RM20101",
+        "RM00101",
+        "RM40401"
+      ],
+      "python_mode": true,
+      "enabled": true
+    },
+    "📖 Reporte Libro Diario": {
+      "sp": "uspLOC_RptLibroDiarioMACROS",
+      "date": true,
+      "target_table": "FIN_LIBRO_DIARIO",
+      "cns_table": "FIN_LIBRO_DIARIO_CNS",
+      "required_tables": [
+        "UVWLOC_GL20000_GL30000",
+        "GL00100"
+      ],
+      "python_mode": true,
+      "enabled": true
+    },
+    "🏦 Cuenta Contraloría": {
+      "sp": "usp_CuentaContraloriaMACROS",
+      "date": true,
+      "target_table": "FIN_CUENTA_CONTRALORIA",
+      "cns_table": "FIN_CUENTA_CONTRALORIA_CNS",
+      "required_tables": [
+        "UVWLOC_GL20000_GL30000",
+        "GL00100"
+      ],
+      "python_mode": true,
+      "enabled": true
+    }
+  }
+}

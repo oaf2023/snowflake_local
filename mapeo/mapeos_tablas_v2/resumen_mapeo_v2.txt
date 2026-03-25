@@ -1,0 +1,48 @@
+================================================================================
+REPORTE DE MAPEO DE TABLAS SNOWFLAKE
+================================================================================
+
+Fecha de ejecución: 2026-02-26 11:31:37
+Base de datos: DEV_LND
+Schema: _ERP_CHI
+
+RESUMEN
+--------------------------------------------------------------------------------
+Total tablas procesadas: 25
+Exitosas: 24
+Fallidas: 1
+
+TABLAS PROCESADAS EXITOSAMENTE
+--------------------------------------------------------------------------------
+ 1. GL00100
+ 2. RM00101
+ 3. RM00106
+ 4. RM00201
+ 5. RM20101
+ 6. RM40401
+ 7. MAEGC_CFPARAMETRO
+ 8. MAEGC_CFCONCEPTO
+ 9. MAEGC_CFESTADO
+10. MAEGC_CFTIPODOCUMENTO
+11. MAEGC_INVALMACEN
+12. MAEGC_LINEA
+13. MAEGC_MARCA
+14. MAEGC_PRODUCTO
+15. MAEGC_PRODUCTOEQUIV
+16. MAEGC_CFLISTAPRECIOCAB
+17. MAEGC_CFLISTAPRECIODET
+18. MOVGC_DOCUMENTOXDISTRIBUCION
+19. MOVGC_INVALMACENXLOTE
+20. MOVGC_INVAJUSTECAB
+21. MOVGC_INVAJUSTEDET
+22. MOVGC_INVAJUSTELOTEDET
+23. MOVGC_VTDOCUMENTOVTACAB
+24. MOVGC_VTDOCUMENTOVTADET
+
+TABLAS CON ERRORES
+--------------------------------------------------------------------------------
+ 1. MOVGC_CENCOSUDDIFERENCIAPRECIOS
+
+================================================================================
+Archivos CSV generados en: C:\Ciencia de Datos\SnowFlake_local\mapeo\mapeos_tablas_v2
+================================================================================

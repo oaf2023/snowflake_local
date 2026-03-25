@@ -1,0 +1,18 @@
+# Environment
+# IDEs
+# Python
+# Reflex
+*.db
+*.egg-info/
+*.py[cod]
+*.pyc
+.env
+.env.local
+.idea/
+.reflex/
+.vscode/
+.web
+.web/
+__pycache__/
+env/
+venv/

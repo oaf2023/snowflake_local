@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoría SP — GENOMMA LAB 2026-02-25_14-14-52</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+    :root {
+        --bg0:    #0d1117;
+        --bg1:    #161b22;
+        --bg2:    #1c2333;
+        --bg3:    #21262d;
+        --cyan:   #58d7f7;
+        --cyan2:  #38bdf8;
+        --cyan3:  #0ea5e9;
+        --green:  #3fb950;
+        --red:    #f85149;
+        --yellow: #d29922;
+        --text0:  #e6edf3;
+        --text1:  #8b949e;
+        --text2:  #6e7681;
+        --border: #30363d;
+        --font:   'Space Grotesk', system-ui, sans-serif;
+        --mono:   'Space Mono', monospace;
+        --radius: 8px;
+        --shadow: 0 4px 24px rgba(0,0,0,.4);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        background: var(--bg0);
+        color: var(--text0);
+        font-family: var(--font);
+        font-size: 14px;
+        line-height: 1.6;
+        padding: 32px 24px;
+    }
+    a { color: var(--cyan2); text-decoration: none; }
+
+    /* ── Header ── */
+    .hdr {
+        border-left: 4px solid var(--cyan);
+        padding: 0 0 0 20px;
+        margin-bottom: 36px;
+    }
+    .hdr h1 {
+        font-size: 2rem; font-weight: 700;
+        background: linear-gradient(90deg, var(--cyan) 0%, var(--cyan3) 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        letter-spacing: -.02em;
+    }
+    .hdr .sub { color: var(--text1); font-size:0.85rem; margin-top:4px; }
+    .hdr .ts  { font-family: var(--mono); font-size:0.72rem;
+                color: var(--cyan2); margin-top:2px; }
+
+    /* ── Cards row ── */
+    .cards { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:32px; }
+    .card {
+        background: var(--bg1);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 22px;
+        min-width: 160px;
+        flex: 1;
+        box-shadow: var(--shadow);
+        transition: border-color .2s;
+    }
+    .card:hover { border-color: var(--cyan2); }
+    .card .val {
+        font-size: 2.4rem; font-weight: 700; line-height:1;
+        background: linear-gradient(135deg, var(--cyan) 0%, var(--cyan3) 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .card .lbl { color: var(--text1); font-size:0.78rem;
+                 text-transform:uppercase; letter-spacing:.06em; margin-top:6px; }
+    .card.warn .val { -webkit-text-fill-color: var(--yellow); }
+    .card.err  .val { -webkit-text-fill-color: var(--red); }
+    .card.good .val { -webkit-text-fill-color: var(--green); }
+
+    /* ── Section titles ── */
+    h2 {
+        font-size: 1.05rem; font-weight:600;
+        color: var(--text0);
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 8px; margin: 32px 0 16px;
+        display:flex; align-items:center; gap:8px;
+    }
+    h2 .ico { font-size:1.1rem; }
+    h3 {
+        font-size:0.92rem; font-weight:600;
+        color: var(--cyan2); margin-bottom:10px;
+    }
+
+    /* ── Badges ── */
+    .badge {
+        display:inline-block; padding:2px 9px;
+        border-radius:20px; font-size:0.72rem; font-weight:600;
+        font-family: var(--mono); letter-spacing:.03em;
+        white-space:nowrap;
+    }
+    .badge.ok    { background:rgba(63,185,80,.15); color:var(--green);
+                   border:1px solid rgba(63,185,80,.3); }
+    .badge.falta { background:rgba(248,81,73,.15);  color:var(--red);
+                   border:1px solid rgba(248,81,73,.3); }
+    .badge.warn  { background:rgba(210,153,34,.15); color:var(--yellow);
+                   border:1px solid rgba(210,153,34,.3); }
+    .badge.info  { background:rgba(88,215,247,.12); color:var(--cyan2);
+                   border:1px solid rgba(88,215,247,.25); }
+
+    /* ── Progress bar ── */
+    .pbar-wrap { background:var(--bg3); border-radius:4px;
+                 height:6px; margin:6px 0; overflow:hidden; }
+    .pbar { height:6px; border-radius:4px;
+            background:linear-gradient(90deg, var(--cyan3), var(--cyan)); }
+
+    /* ── Tables ── */
+    .tbl-wrap { overflow-x:auto; border-radius: var(--radius);
+                border:1px solid var(--border);
+                box-shadow: var(--shadow); margin-bottom:24px; }
+    table { width:100%; border-collapse:collapse; }
+    thead tr { background:var(--bg3); }
+    thead th {
+        padding:10px 14px; text-align:left;
+        font-size:0.72rem; font-weight:600;
+        text-transform:uppercase; letter-spacing:.07em;
+        color: var(--cyan2); border-bottom:1px solid var(--border);
+        white-space:nowrap;
+    }
+    tbody tr { border-bottom:1px solid var(--border); transition:background .15s; }
+    tbody tr:last-child { border-bottom:none; }
+    tbody tr:hover { background:var(--bg2); }
+    tbody td { padding:8px 14px; font-size:0.83rem; vertical-align:middle; }
+    td.mono { font-family:var(--mono); font-size:0.78rem; color:var(--cyan2); }
+    td.dim  { color:var(--text1); font-size:0.78rem; }
+
+    /* ── País section ── */
+    .pais-section {
+        background:var(--bg1);
+        border:1px solid var(--border);
+        border-radius: var(--radius);
+        padding:24px; margin-bottom:24px;
+        box-shadow: var(--shadow);
+    }
+    .pais-hdr {
+        display:flex; justify-content:space-between; align-items:center;
+        flex-wrap:wrap; gap:12px; margin-bottom:16px;
+    }
+    .pais-title { font-size:1rem; font-weight:700; color:var(--text0); }
+    .pais-meta  { font-size:0.72rem; color:var(--text1); font-family:var(--mono); }
+    .pais-stats { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+    .stat {
+        background:var(--bg3); border:1px solid var(--border);
+        border-radius:6px; padding:8px 14px;
+    }
+    .stat .s-val { font-weight:700; font-size:1.1rem; }
+    .stat .s-lbl { font-size:0.68rem; color:var(--text1);
+                   text-transform:uppercase; letter-spacing:.05em; }
+
+    /* ── Matrix ── */
+    .mx-wrap  { overflow-x:auto; margin-bottom:24px; }
+    .mx-table { border-collapse:collapse; font-size:0.73rem; }
+    .mx-table th, .mx-table td { padding:5px 10px; border:1px solid var(--border); }
+    .mx-table thead th { background:var(--bg3); color:var(--cyan2);
+                         font-size:0.68rem; text-transform:uppercase; }
+    .mx-table tbody td { text-align:center; }
+    .mx-ok   { background:rgba(63,185,80,.12);  color:var(--green); font-weight:600; }
+    .mx-falt { background:rgba(248,81,73,.12);   color:var(--red);  font-weight:600; }
+    .mx-err  { background:rgba(210,153,34,.12);  color:var(--yellow); }
+    .mx-obj  { text-align:left !important; font-family:var(--mono);
+               font-size:0.72rem; color:var(--text0);
+               background:var(--bg2) !important; }
+
+    /* ── SP trazabilidad ── */
+    .sp-grid {
+        display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr));
+        gap:14px; margin-bottom:24px;
+    }
+    .sp-card {
+        background:var(--bg2); border:1px solid var(--border);
+        border-radius: var(--radius); padding:14px 16px;
+        transition: border-color .2s;
+    }
+    .sp-card.listo { border-left:3px solid var(--green); }
+    .sp-card.bloq  { border-left:3px solid var(--red); }
+    .sp-card:hover { border-color:var(--cyan2); }
+    .sp-name { font-family:var(--mono); font-size:0.78rem;
+               color:var(--cyan); font-weight:700; margin-bottom:6px; }
+    .sp-falt { color:var(--red); font-size:0.72rem;
+               font-family:var(--mono); margin-top:4px; }
+
+    /* ── Collation alert ── */
+    .alert {
+        background:rgba(210,153,34,.10);
+        border:1px solid rgba(210,153,34,.3);
+        border-radius: var(--radius);
+        padding:12px 16px; margin-bottom:20px;
+        font-size:0.82rem; color:var(--yellow);
+    }
+    .alert strong { color:var(--yellow); }
+
+    /* ── Footer ── */
+    footer {
+        margin-top:40px; padding-top:16px;
+        border-top:1px solid var(--border);
+        color:var(--text2); font-size:0.72rem;
+        font-family:var(--mono); text-align:center;
+    }
+    </style>
+</head>
+<body>
+<div class="hdr">
+  <h1>❄ Auditoría de Dependencias SP</h1>
+  <p class="sub">GENOMMA LAB · Stored Procedures SQL Server · Validación pre-despliegue</p>
+  <p class="ts">Ejecutado: 2026-02-25 14-14-52 &nbsp;|&nbsp;
+     Objetos auditados: 28 (tablas: 25,
+     vistas: 2, funciones: 1) &nbsp;|&nbsp;
+     SPs: 13</p>
+</div>
+
+<!-- ── Métricas globales ── -->
+<div class="cards">
+  <div class="card warn">
+    <div class="val">1/4</div>
+    <div class="lbl">Países 100% listos</div>
+  </div>
+  <div class="card warn">
+    <div class="val">3</div>
+    <div class="lbl">Parcial (≤5 faltantes)</div>
+  </div>
+  <div class="card err">
+    <div class="val">0</div>
+    <div class="lbl">Crítico / Sin conexión</div>
+  </div>
+  <div class="card">
+    <div class="val">28</div>
+    <div class="lbl">Objetos por país</div>
+  </div>
+  <div class="card">
+    <div class="val">13</div>
+    <div class="lbl">Stored Procedures</div>
+  </div>
+</div>
+
+<h2><span class="ico">🌎</span> Detalle por País</h2>
+
+<div class="pais-section">
+  <div class="pais-hdr">
+    <span class="pais-title">🏳 CHILE</span>
+    <span class="pais-meta">
+      <span class='badge info'>pyodbc</span>
+      <span class='badge info'>10.50.6000.34</span>
+      &nbsp; IBMSQLN1\DynamicsChile → <b>GPCPR</b>
+      &nbsp; ⏱ 12.0s
+    </span>
+  </div>
+
+
+  <div class="pais-stats">
+    <div class="stat">
+      <div class="s-val" style="color:var(--green)">28</div>
+      <div class="s-lbl">Presentes</div>
+    </div>
+    <div class="stat">
+      <div class="s-val" style="color:var(--red)">0</div>
+      <div class="s-lbl">Faltantes</div>
+    </div>
+    <div class="stat">
+      <div class="s-val">100%</div>
+      <div class="s-lbl">Cobertura</div>
+    </div>
+    <div class='stat'><div class='s-val' style='font-size:0.75rem;color:var(--text1)'>SQL_Latin1_General_CP1_CI_AS</div><div class='s-lbl'>Collation</div></div>
+  </div>
+  <div class="pbar-wrap"><div class="pbar" style="width:100%; background:var(--green);"></div></div>
+
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr>
+      <th>#</th><th>Objeto</th><th>Tipo</th>
+      <th>Estado</th><th>Esquema</th>
+      <th>Filas (aprox.)</th><th>Creado</th>
+    </tr></thead>
+    <tbody>
+
+
+      <tr>
+        <td class="dim">1</td>
+        <td class="mono">GL00100</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">397</td>
+        <td class="dim">2013-12-13</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">2</td>
+        <td class="mono">RM00101</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">174</td>
+        <td class="dim">2013-12-13</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">3</td>
+        <td class="mono">RM00106</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">23</td>
+        <td class="dim">2013-12-13</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">4</td>
+        <td class="mono">RM00201</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">6</td>
+        <td class="dim">2013-12-13</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">5</td>
+        <td class="mono">RM20101</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">139,541</td>
+        <td class="dim">2013-12-13</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">6</td>
+        <td class="mono">RM40401</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">9</td>
+        <td class="dim">2013-12-13</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">7</td>
+        <td class="mono">maeGC_CFParametro</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">6</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">8</td>
+        <td class="mono">maeGC_cfConcepto</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">73</td>
+        <td class="dim">2014-10-13</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">9</td>
+        <td class="mono">maeGC_cfEstado</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">23</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">10</td>
+        <td class="mono">maeGC_cfTipoDocumento</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">13</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">11</td>
+        <td class="mono">maeGC_InvAlmacen</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">25</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">12</td>
+        <td class="mono">maeGC_Linea</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">9</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">13</td>
+        <td class="mono">maeGC_Marca</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">58</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">14</td>
+        <td class="mono">maeGC_Producto</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">1,448</td>
+        <td class="dim">2015-05-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">15</td>
+        <td class="mono">maeGC_ProductoEquiv</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">7,992</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">16</td>
+        <td class="mono">maeGC_CfListaPrecioCab</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">707</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">17</td>
+        <td class="mono">maeGC_CfListaPrecioDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">50,494,621</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">18</td>
+        <td class="mono">movGC_CENCOSUDDiferenciaPrecios</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">55,719</td>
+        <td class="dim">2020-03-06</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">19</td>
+        <td class="mono">movGC_DocumentoxDistribucion</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">667,468</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">20</td>
+        <td class="mono">movGC_InvAlmacenXLote</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">80,916</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">21</td>
+        <td class="mono">movGC_InvAjusteCab</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">38,923</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">22</td>
+        <td class="mono">movGC_InvAjusteDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">80,094</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">23</td>
+        <td class="mono">movGC_InvAjusteLoteDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">120,574</td>
+        <td class="dim">2013-12-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">24</td>
+        <td class="mono">movGC_VtDocumentoVtaCab</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">207,274</td>
+        <td class="dim">2014-10-13</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">25</td>
+        <td class="mono">movGC_VtDocumentoVtaDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">1,862,406</td>
+        <td class="dim">2014-06-18</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">26</td>
+        <td class="mono">uvwLOC_GL20000_GL30000</td>
+        <td><span class="badge info">VISTA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">N/A</td>
+        <td class="dim">2014-01-24</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">27</td>
+        <td class="mono">uvwLOC_GL11110_GL11111</td>
+        <td><span class="badge info">VISTA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">N/A</td>
+        <td class="dim">2015-10-26</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">28</td>
+        <td class="mono">ufnMensajeError</td>
+        <td><span class="badge info">FUNCION</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">N/A</td>
+        <td class="dim">2013-12-23</td>
+      </tr>
+
+    </tbody></table></div>
+
+  <h3>🛠 Stored Procedures: 13/13 listos</h3>
+  <div class="sp-grid">
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">usp_CuentaContraloriaMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/2 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarDiferenciaPreciosMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">3/3 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarClientesMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/2 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarFillRateXClienteProductoMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">4/4 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarProductoDetalladoMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">4/4 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarStockXAlmacenLoteMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">5/5 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ObtenerPrecioListaMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">4/4 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">usp_ReporteCarteraMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">3/3 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspLOC_RptLibroDiarioMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/2 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspLOC_RptLibroMayorMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">3/3 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_RptReporteUnicoDeVentasMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">12/12 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_RptReporteUnicoDeVentasMercadoMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">6/6 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_RptReporteUnicoDeVentasSellinMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">13/13 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+  </div>
+</div>
+
+<div class="pais-section">
+  <div class="pais-hdr">
+    <span class="pais-title">🏳 COLOMBIA</span>
+    <span class="pais-meta">
+      <span class='badge info'>pyodbc</span>
+      <span class='badge info'>10.50.6000.34</span>
+      &nbsp; IBMSQLN1\DynamicsColombia → <b>GPCOP</b>
+      &nbsp; ⏱ 17.9s
+    </span>
+  </div>
+
+
+  <div class="pais-stats">
+    <div class="stat">
+      <div class="s-val" style="color:var(--green)">26</div>
+      <div class="s-lbl">Presentes</div>
+    </div>
+    <div class="stat">
+      <div class="s-val" style="color:var(--red)">2</div>
+      <div class="s-lbl">Faltantes</div>
+    </div>
+    <div class="stat">
+      <div class="s-val">93%</div>
+      <div class="s-lbl">Cobertura</div>
+    </div>
+    <div class='stat'><div class='s-val' style='font-size:0.75rem;color:var(--text1)'>SQL_Latin1_General_CP1_CI_AS</div><div class='s-lbl'>Collation</div></div>
+  </div>
+  <div class="pbar-wrap"><div class="pbar" style="width:93%; background:var(--yellow);"></div></div>
+
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr>
+      <th>#</th><th>Objeto</th><th>Tipo</th>
+      <th>Estado</th><th>Esquema</th>
+      <th>Filas (aprox.)</th><th>Creado</th>
+    </tr></thead>
+    <tbody>
+
+
+      <tr>
+        <td class="dim">1</td>
+        <td class="mono">GL00100</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">1,056</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">2</td>
+        <td class="mono">RM00101</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">469</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">3</td>
+        <td class="mono">RM00106</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">242</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">4</td>
+        <td class="mono">RM00201</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">10</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">5</td>
+        <td class="mono">RM20101</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">307,034</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">6</td>
+        <td class="mono">RM40401</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">9</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">7</td>
+        <td class="mono">maeGC_CFParametro</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">6</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">8</td>
+        <td class="mono">maeGC_cfConcepto</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">182</td>
+        <td class="dim">2014-04-24</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">9</td>
+        <td class="mono">maeGC_cfEstado</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">23</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">10</td>
+        <td class="mono">maeGC_cfTipoDocumento</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">16</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">11</td>
+        <td class="mono">maeGC_InvAlmacen</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">37</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">12</td>
+        <td class="mono">maeGC_Linea</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">12</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">13</td>
+        <td class="mono">maeGC_Marca</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">50</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">14</td>
+        <td class="mono">maeGC_Producto</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">1,154</td>
+        <td class="dim">2024-11-07</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">15</td>
+        <td class="mono">maeGC_ProductoEquiv</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">3,567</td>
+        <td class="dim">2016-01-19</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">16</td>
+        <td class="mono">maeGC_CfListaPrecioCab</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">2,299</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">17</td>
+        <td class="mono">maeGC_CfListaPrecioDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">205,995,696</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">18</td>
+        <td class="mono">movGC_CENCOSUDDiferenciaPrecios</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge falta'>✗ FALTA</span></td>
+        <td class="dim">—</td>
+        <td class="dim">—</td>
+        <td class="dim">—</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">19</td>
+        <td class="mono">movGC_DocumentoxDistribucion</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">1,848,518</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">20</td>
+        <td class="mono">movGC_InvAlmacenXLote</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">134,888</td>
+        <td class="dim">2024-11-07</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">21</td>
+        <td class="mono">movGC_InvAjusteCab</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">9,629</td>
+        <td class="dim">2016-01-18</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">22</td>
+        <td class="mono">movGC_InvAjusteDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">41,503</td>
+        <td class="dim">2014-02-18</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">23</td>
+        <td class="mono">movGC_InvAjusteLoteDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">127,604</td>
+        <td class="dim">2013-11-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">24</td>
+        <td class="mono">movGC_VtDocumentoVtaCab</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">383,927</td>
+        <td class="dim">2014-04-24</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">25</td>
+        <td class="mono">movGC_VtDocumentoVtaDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">6,097,265</td>
+        <td class="dim">2014-03-06</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">26</td>
+        <td class="mono">uvwLOC_GL20000_GL30000</td>
+        <td><span class="badge info">VISTA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">N/A</td>
+        <td class="dim">2014-02-28</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">27</td>
+        <td class="mono">uvwLOC_GL11110_GL11111</td>
+        <td><span class="badge info">VISTA</span></td>
+        <td><span class='badge falta'>✗ FALTA</span></td>
+        <td class="dim">—</td>
+        <td class="dim">N/A</td>
+        <td class="dim">—</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">28</td>
+        <td class="mono">ufnMensajeError</td>
+        <td><span class="badge info">FUNCION</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">N/A</td>
+        <td class="dim">2014-02-12</td>
+      </tr>
+
+    </tbody></table></div>
+
+  <h3>🛠 Stored Procedures: 11/13 listos</h3>
+  <div class="sp-grid">
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">usp_CuentaContraloriaMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/2 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card bloq">
+      <div class="sp-name">uspGC_ListarDiferenciaPreciosMACROS</div>
+      <span class='badge falta'>⚠ 1 FALTANTE</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/3 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:67%; background:var(--red)"></div>
+      </div>
+      <div style='margin-top:6px'>Faltantes: <span class='sp-falt'>movGC_CENCOSUDDiferenciaPrecios</span></div>
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarClientesMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/2 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarFillRateXClienteProductoMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">4/4 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarProductoDetalladoMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">4/4 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarStockXAlmacenLoteMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">5/5 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ObtenerPrecioListaMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">4/4 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">usp_ReporteCarteraMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">3/3 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspLOC_RptLibroDiarioMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/2 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card bloq">
+      <div class="sp-name">uspLOC_RptLibroMayorMACROS</div>
+      <span class='badge falta'>⚠ 1 FALTANTE</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/3 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:67%; background:var(--red)"></div>
+      </div>
+      <div style='margin-top:6px'>Faltantes: <span class='sp-falt'>uvwLOC_GL11110_GL11111</span></div>
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_RptReporteUnicoDeVentasMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">12/12 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_RptReporteUnicoDeVentasMercadoMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">6/6 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_RptReporteUnicoDeVentasSellinMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">13/13 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+  </div>
+</div>
+
+<div class="pais-section">
+  <div class="pais-hdr">
+    <span class="pais-title">🏳 ECUADOR</span>
+    <span class="pais-meta">
+      <span class='badge info'>pyodbc</span>
+      <span class='badge info'>10.50.6000.34</span>
+      &nbsp; IBMSQLN1\DynamicsEcuador → <b>GPECP</b>
+      &nbsp; ⏱ 11.8s
+    </span>
+  </div>
+
+
+  <div class="pais-stats">
+    <div class="stat">
+      <div class="s-val" style="color:var(--green)">26</div>
+      <div class="s-lbl">Presentes</div>
+    </div>
+    <div class="stat">
+      <div class="s-val" style="color:var(--red)">2</div>
+      <div class="s-lbl">Faltantes</div>
+    </div>
+    <div class="stat">
+      <div class="s-val">93%</div>
+      <div class="s-lbl">Cobertura</div>
+    </div>
+    <div class='stat'><div class='s-val' style='font-size:0.75rem;color:var(--text1)'>SQL_Latin1_General_CP1_CI_AS</div><div class='s-lbl'>Collation</div></div>
+  </div>
+  <div class="pbar-wrap"><div class="pbar" style="width:93%; background:var(--yellow);"></div></div>
+
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr>
+      <th>#</th><th>Objeto</th><th>Tipo</th>
+      <th>Estado</th><th>Esquema</th>
+      <th>Filas (aprox.)</th><th>Creado</th>
+    </tr></thead>
+    <tbody>
+
+
+      <tr>
+        <td class="dim">1</td>
+        <td class="mono">GL00100</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">738</td>
+        <td class="dim">2012-09-27</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">2</td>
+        <td class="mono">RM00101</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">103</td>
+        <td class="dim">2012-09-27</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">3</td>
+        <td class="mono">RM00106</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">351</td>
+        <td class="dim">2012-09-27</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">4</td>
+        <td class="mono">RM00201</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">15</td>
+        <td class="dim">2012-09-27</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">5</td>
+        <td class="mono">RM20101</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">149,963</td>
+        <td class="dim">2012-09-27</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">6</td>
+        <td class="mono">RM40401</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">9</td>
+        <td class="dim">2012-09-27</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">7</td>
+        <td class="mono">maeGC_CFParametro</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">5</td>
+        <td class="dim">2012-11-07</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">8</td>
+        <td class="mono">maeGC_cfConcepto</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">34</td>
+        <td class="dim">2012-11-07</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">9</td>
+        <td class="mono">maeGC_cfEstado</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">21</td>
+        <td class="dim">2012-11-07</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">10</td>
+        <td class="mono">maeGC_cfTipoDocumento</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">16</td>
+        <td class="dim">2012-11-07</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">11</td>
+        <td class="mono">maeGC_InvAlmacen</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">22</td>
+        <td class="dim">2013-05-02</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">12</td>
+        <td class="mono">maeGC_Linea</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">10</td>
+        <td class="dim">2012-11-07</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">13</td>
+        <td class="mono">maeGC_Marca</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">47</td>
+        <td class="dim">2012-11-07</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">14</td>
+        <td class="mono">maeGC_Producto</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">390</td>
+        <td class="dim">2015-05-11</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">15</td>
+        <td class="mono">maeGC_ProductoEquiv</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">3,358</td>
+        <td class="dim">2012-11-07</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">16</td>
+        <td class="mono">maeGC_CfListaPrecioCab</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">967</td>
+        <td class="dim">2013-05-02</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">17</td>
+        <td class="mono">maeGC_CfListaPrecioDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">68,064,115</td>
+        <td class="dim">2012-11-07</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">18</td>
+        <td class="mono">movGC_CENCOSUDDiferenciaPrecios</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge falta'>✗ FALTA</span></td>
+        <td class="dim">—</td>
+        <td class="dim">—</td>
+        <td class="dim">—</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">19</td>
+        <td class="mono">movGC_DocumentoxDistribucion</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">607,767</td>
+        <td class="dim">2013-05-02</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">20</td>
+        <td class="mono">movGC_InvAlmacenXLote</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">67,656</td>
+        <td class="dim">2013-05-02</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">21</td>
+        <td class="mono">movGC_InvAjusteCab</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">270</td>
+        <td class="dim">2013-05-02</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">22</td>
+        <td class="mono">movGC_InvAjusteDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">4,623</td>
+        <td class="dim">2013-05-02</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">23</td>
+        <td class="mono">movGC_InvAjusteLoteDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">25,846</td>
+        <td class="dim">2013-05-02</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">24</td>
+        <td class="mono">movGC_VtDocumentoVtaCab</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">168,488</td>
+        <td class="dim">2013-05-02</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">25</td>
+        <td class="mono">movGC_VtDocumentoVtaDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">1,115,117</td>
+        <td class="dim">2013-05-02</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">26</td>
+        <td class="mono">uvwLOC_GL20000_GL30000</td>
+        <td><span class="badge info">VISTA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">N/A</td>
+        <td class="dim">2017-11-17</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">27</td>
+        <td class="mono">uvwLOC_GL11110_GL11111</td>
+        <td><span class="badge info">VISTA</span></td>
+        <td><span class='badge falta'>✗ FALTA</span></td>
+        <td class="dim">—</td>
+        <td class="dim">N/A</td>
+        <td class="dim">—</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">28</td>
+        <td class="mono">ufnMensajeError</td>
+        <td><span class="badge info">FUNCION</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">N/A</td>
+        <td class="dim">2012-11-07</td>
+      </tr>
+
+    </tbody></table></div>
+
+  <h3>🛠 Stored Procedures: 11/13 listos</h3>
+  <div class="sp-grid">
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">usp_CuentaContraloriaMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/2 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card bloq">
+      <div class="sp-name">uspGC_ListarDiferenciaPreciosMACROS</div>
+      <span class='badge falta'>⚠ 1 FALTANTE</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/3 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:67%; background:var(--red)"></div>
+      </div>
+      <div style='margin-top:6px'>Faltantes: <span class='sp-falt'>movGC_CENCOSUDDiferenciaPrecios</span></div>
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarClientesMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/2 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarFillRateXClienteProductoMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">4/4 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarProductoDetalladoMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">4/4 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarStockXAlmacenLoteMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">5/5 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ObtenerPrecioListaMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">4/4 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">usp_ReporteCarteraMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">3/3 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspLOC_RptLibroDiarioMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/2 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card bloq">
+      <div class="sp-name">uspLOC_RptLibroMayorMACROS</div>
+      <span class='badge falta'>⚠ 1 FALTANTE</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/3 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:67%; background:var(--red)"></div>
+      </div>
+      <div style='margin-top:6px'>Faltantes: <span class='sp-falt'>uvwLOC_GL11110_GL11111</span></div>
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_RptReporteUnicoDeVentasMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">12/12 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_RptReporteUnicoDeVentasMercadoMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">6/6 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_RptReporteUnicoDeVentasSellinMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">13/13 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+  </div>
+</div>
+
+<div class="pais-section">
+  <div class="pais-hdr">
+    <span class="pais-title">🏳 PERU</span>
+    <span class="pais-meta">
+      <span class='badge info'>pyodbc</span>
+      <span class='badge info'>10.50.6000.34</span>
+      &nbsp; IBMSQLN1\DynamicsPeru → <b>GPPER</b>
+      &nbsp; ⏱ 11.7s
+    </span>
+  </div>
+
+
+  <div class="pais-stats">
+    <div class="stat">
+      <div class="s-val" style="color:var(--green)">26</div>
+      <div class="s-lbl">Presentes</div>
+    </div>
+    <div class="stat">
+      <div class="s-val" style="color:var(--red)">2</div>
+      <div class="s-lbl">Faltantes</div>
+    </div>
+    <div class="stat">
+      <div class="s-val">93%</div>
+      <div class="s-lbl">Cobertura</div>
+    </div>
+    <div class='stat'><div class='s-val' style='font-size:0.75rem;color:var(--text1)'>SQL_Latin1_General_CP1_CI_AS</div><div class='s-lbl'>Collation</div></div>
+  </div>
+  <div class="pbar-wrap"><div class="pbar" style="width:93%; background:var(--yellow);"></div></div>
+
+
+  <div class="tbl-wrap">
+  <table>
+    <thead><tr>
+      <th>#</th><th>Objeto</th><th>Tipo</th>
+      <th>Estado</th><th>Esquema</th>
+      <th>Filas (aprox.)</th><th>Creado</th>
+    </tr></thead>
+    <tbody>
+
+
+      <tr>
+        <td class="dim">1</td>
+        <td class="mono">GL00100</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">2,810</td>
+        <td class="dim">2012-09-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">2</td>
+        <td class="mono">RM00101</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">198</td>
+        <td class="dim">2012-09-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">3</td>
+        <td class="mono">RM00106</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">200</td>
+        <td class="dim">2012-09-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">4</td>
+        <td class="mono">RM00201</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">9</td>
+        <td class="dim">2012-09-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">5</td>
+        <td class="mono">RM20101</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">105,776</td>
+        <td class="dim">2012-09-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">6</td>
+        <td class="mono">RM40401</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">9</td>
+        <td class="dim">2012-09-20</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">7</td>
+        <td class="mono">maeGC_CFParametro</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">6</td>
+        <td class="dim">2013-05-15</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">8</td>
+        <td class="mono">maeGC_cfConcepto</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">104</td>
+        <td class="dim">2013-05-15</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">9</td>
+        <td class="mono">maeGC_cfEstado</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">31</td>
+        <td class="dim">2013-05-15</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">10</td>
+        <td class="mono">maeGC_cfTipoDocumento</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">13</td>
+        <td class="dim">2013-05-15</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">11</td>
+        <td class="mono">maeGC_InvAlmacen</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">43</td>
+        <td class="dim">2013-05-15</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">12</td>
+        <td class="mono">maeGC_Linea</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">12</td>
+        <td class="dim">2013-05-15</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">13</td>
+        <td class="mono">maeGC_Marca</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">55</td>
+        <td class="dim">2013-05-15</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">14</td>
+        <td class="mono">maeGC_Producto</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">779</td>
+        <td class="dim">2021-04-01</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">15</td>
+        <td class="mono">maeGC_ProductoEquiv</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">5,918</td>
+        <td class="dim">2013-05-15</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">16</td>
+        <td class="mono">maeGC_CfListaPrecioCab</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">1,048</td>
+        <td class="dim">2013-06-28</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">17</td>
+        <td class="mono">maeGC_CfListaPrecioDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">61,127,100</td>
+        <td class="dim">2013-06-28</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">18</td>
+        <td class="mono">movGC_CENCOSUDDiferenciaPrecios</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge falta'>✗ FALTA</span></td>
+        <td class="dim">—</td>
+        <td class="dim">—</td>
+        <td class="dim">—</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">19</td>
+        <td class="mono">movGC_DocumentoxDistribucion</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">374,349</td>
+        <td class="dim">2013-05-15</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">20</td>
+        <td class="mono">movGC_InvAlmacenXLote</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">73,853</td>
+        <td class="dim">2013-05-15</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">21</td>
+        <td class="mono">movGC_InvAjusteCab</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">2,218</td>
+        <td class="dim">2013-05-15</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">22</td>
+        <td class="mono">movGC_InvAjusteDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">6,788</td>
+        <td class="dim">2013-05-15</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">23</td>
+        <td class="mono">movGC_InvAjusteLoteDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">23,852</td>
+        <td class="dim">2013-05-15</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">24</td>
+        <td class="mono">movGC_VtDocumentoVtaCab</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">109,778</td>
+        <td class="dim">2016-09-26</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">25</td>
+        <td class="mono">movGC_VtDocumentoVtaDet</td>
+        <td><span class="badge info">TABLA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">1,140,009</td>
+        <td class="dim">2013-11-06</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">26</td>
+        <td class="mono">uvwLOC_GL20000_GL30000</td>
+        <td><span class="badge info">VISTA</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">N/A</td>
+        <td class="dim">2013-05-17</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">27</td>
+        <td class="mono">uvwLOC_GL11110_GL11111</td>
+        <td><span class="badge info">VISTA</span></td>
+        <td><span class='badge falta'>✗ FALTA</span></td>
+        <td class="dim">—</td>
+        <td class="dim">N/A</td>
+        <td class="dim">—</td>
+      </tr>
+
+
+      <tr>
+        <td class="dim">28</td>
+        <td class="mono">ufnMensajeError</td>
+        <td><span class="badge info">FUNCION</span></td>
+        <td><span class='badge ok'>✓ OK</span></td>
+        <td class="dim">dbo</td>
+        <td class="dim">N/A</td>
+        <td class="dim">2012-11-13</td>
+      </tr>
+
+    </tbody></table></div>
+
+  <h3>🛠 Stored Procedures: 11/13 listos</h3>
+  <div class="sp-grid">
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">usp_CuentaContraloriaMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/2 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card bloq">
+      <div class="sp-name">uspGC_ListarDiferenciaPreciosMACROS</div>
+      <span class='badge falta'>⚠ 1 FALTANTE</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/3 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:67%; background:var(--red)"></div>
+      </div>
+      <div style='margin-top:6px'>Faltantes: <span class='sp-falt'>movGC_CENCOSUDDiferenciaPrecios</span></div>
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarClientesMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/2 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarFillRateXClienteProductoMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">4/4 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarProductoDetalladoMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">4/4 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ListarStockXAlmacenLoteMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">5/5 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_ObtenerPrecioListaMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">4/4 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">usp_ReporteCarteraMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">3/3 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspLOC_RptLibroDiarioMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/2 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card bloq">
+      <div class="sp-name">uspLOC_RptLibroMayorMACROS</div>
+      <span class='badge falta'>⚠ 1 FALTANTE</span> &nbsp; <span class="dim" style="font-size:0.72rem">2/3 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:67%; background:var(--red)"></div>
+      </div>
+      <div style='margin-top:6px'>Faltantes: <span class='sp-falt'>uvwLOC_GL11110_GL11111</span></div>
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_RptReporteUnicoDeVentasMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">12/12 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_RptReporteUnicoDeVentasMercadoMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">6/6 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+
+    <div class="sp-card listo">
+      <div class="sp-name">uspGC_RptReporteUnicoDeVentasSellinMACROS</div>
+      <span class='badge ok'>✓ LISTO</span> &nbsp; <span class="dim" style="font-size:0.72rem">13/13 dep.</span>
+      <div class="pbar-wrap" style="margin-top:6px">
+        <div class="pbar" style="width:100%; background:var(--green)"></div>
+      </div>
+      
+    </div>
+
+  </div>
+</div>
+<h2><span class="ico">🗺</span> Matriz Global: Objetos × Países</h2>
+<div class="mx-wrap"><table class="mx-table"><thead><tr>
+<th style="text-align:left">Objeto</th><th>Tipo</th>
+<th>CHILE</th>
+<th>COLOMBIA</th>
+<th>ECUADOR</th>
+<th>PERU</th>
+</tr></thead><tbody>
+<tr><td class="mx-obj">GL00100</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">RM00101</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">RM00106</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">RM00201</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">RM20101</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">RM40401</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">maeGC_CFParametro</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">maeGC_cfConcepto</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">maeGC_cfEstado</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">maeGC_cfTipoDocumento</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">maeGC_InvAlmacen</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">maeGC_Linea</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">maeGC_Marca</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">maeGC_Producto</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">maeGC_ProductoEquiv</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">maeGC_CfListaPrecioCab</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">maeGC_CfListaPrecioDet</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">movGC_CENCOSUDDiferenciaPrecios</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-falt">✗</td>
+<td class="mx-falt">✗</td>
+<td class="mx-falt">✗</td>
+</tr>
+<tr><td class="mx-obj">movGC_DocumentoxDistribucion</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">movGC_InvAlmacenXLote</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">movGC_InvAjusteCab</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">movGC_InvAjusteDet</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">movGC_InvAjusteLoteDet</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">movGC_VtDocumentoVtaCab</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">movGC_VtDocumentoVtaDet</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">TABLA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">uvwLOC_GL20000_GL30000</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">VISTA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+<tr><td class="mx-obj">uvwLOC_GL11110_GL11111</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">VISTA</td>
+<td class="mx-ok">✓</td>
+<td class="mx-falt">✗</td>
+<td class="mx-falt">✗</td>
+<td class="mx-falt">✗</td>
+</tr>
+<tr><td class="mx-obj">ufnMensajeError</td>
+<td style="text-align:center;color:var(--text1);font-size:0.72rem">FUNCION</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+<td class="mx-ok">✓</td>
+</tr>
+</tbody></table></div>
+<h2><span class="ico">📋</span> Resumen SP × Países</h2>
+<div class="tbl-wrap"><table><thead><tr>
+<th>Stored Procedure</th><th>Dependencias</th>
+<th>CHILE</th>
+<th>COLOMBIA</th>
+<th>ECUADOR</th>
+<th>PERU</th>
+</tr></thead><tbody>
+<tr><td class='mono'>usp_CuentaContraloriaMACROS</td>
+<td class='dim'>2</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+</tr>
+<tr><td class='mono'>uspGC_ListarDiferenciaPreciosMACROS</td>
+<td class='dim'>3</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-falt'>✗ 1</td>
+<td class='mx-falt'>✗ 1</td>
+<td class='mx-falt'>✗ 1</td>
+</tr>
+<tr><td class='mono'>uspGC_ListarClientesMACROS</td>
+<td class='dim'>2</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+</tr>
+<tr><td class='mono'>uspGC_ListarFillRateXClienteProductoMACROS</td>
+<td class='dim'>4</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+</tr>
+<tr><td class='mono'>uspGC_ListarProductoDetalladoMACROS</td>
+<td class='dim'>4</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+</tr>
+<tr><td class='mono'>uspGC_ListarStockXAlmacenLoteMACROS</td>
+<td class='dim'>5</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+</tr>
+<tr><td class='mono'>uspGC_ObtenerPrecioListaMACROS</td>
+<td class='dim'>4</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+</tr>
+<tr><td class='mono'>usp_ReporteCarteraMACROS</td>
+<td class='dim'>3</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+</tr>
+<tr><td class='mono'>uspLOC_RptLibroDiarioMACROS</td>
+<td class='dim'>2</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+</tr>
+<tr><td class='mono'>uspLOC_RptLibroMayorMACROS</td>
+<td class='dim'>3</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-falt'>✗ 1</td>
+<td class='mx-falt'>✗ 1</td>
+<td class='mx-falt'>✗ 1</td>
+</tr>
+<tr><td class='mono'>uspGC_RptReporteUnicoDeVentasMACROS</td>
+<td class='dim'>12</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+</tr>
+<tr><td class='mono'>uspGC_RptReporteUnicoDeVentasMercadoMACROS</td>
+<td class='dim'>6</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+</tr>
+<tr><td class='mono'>uspGC_RptReporteUnicoDeVentasSellinMACROS</td>
+<td class='dim'>13</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+<td class='mx-ok'>✓</td>
+</tr>
+</tbody></table></div>
+
+<footer>
+  GENOMMA LAB LATAM Data Platform &nbsp;·&nbsp;
+  Auditor investiga.py v1.0.0 &nbsp;·&nbsp;
+  Generado: 2026-02-25 14-14-52 &nbsp;·&nbsp;
+  Python 3.13.7
+</footer>
+</body>
+</html>

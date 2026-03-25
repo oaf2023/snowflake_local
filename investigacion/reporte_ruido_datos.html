@@ -1,0 +1,337 @@
+
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Reporte de Calidad y Ruido de Datos</title>
+        <style>
+            body { font-family: 'Segoe UI', Arial, sans-serif; background: #fdfdfe; color: #333; margin: 30px; }
+            .container { max-width: 1200px; margin: auto; }
+            h1 { color: #d32f2f; border-bottom: 4px solid #d32f2f; padding-bottom: 10px; }
+            .pais-section { background: white; border: 1px solid #ddd; padding: 20px; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+            h2 { color: #1976d2; margin-top: 0; }
+            table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+            th, td { border: 1px solid #ecf0f1; padding: 12px; text-align: center; }
+            th { background: #f5f5f5; color: #555; }
+            .warning { background-color: #fff3e0; color: #e65100; font-weight: bold; }
+            .critical { background-color: #ffebee; color: #b71c1c; font-weight: bold; }
+            .ok { color: #2e7d32; }
+            .summary { background: #e3f2fd; padding: 15px; border-left: 5px solid #2196f3; margin-bottom: 20px; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Análisis de Ruido y Basura en Datos (SQL Server)</h1>
+            <div class="summary">
+                <p><strong>Objetivo:</strong> Identificar datos que rompen los JOINs o la lógica de EAN en el procedimiento de Snowflake.</p>
+                <p><strong>Fecha Generación:</strong> 2026-03-19 16:27:22</p>
+            </div>
+    <div class="pais-section"><h2>País: CHILE</h2><h3>Tabla: MAEGC_PRODUCTO</h3><table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Espacios Latentes</th>
+                        <th>Caract. Especiales</th>
+                        <th>Nulos / Vacíos</th>
+                        <th>Anomalía Largo (EAN)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left;"><strong>CPRODUCTO</strong></td>
+                        <td class="warning">1448</td>
+                        <td class="critical">1448</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>DPRODUCTO</strong></td>
+                        <td class="warning">1</td>
+                        <td class="critical">1446</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CLINEA</strong></td>
+                        <td class="warning">145</td>
+                        <td class="critical">154</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CMARCA</strong></td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                </tbody></table><h3>Tabla: MAEGC_PRODUCTOEQUIV</h3><table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Espacios Latentes</th>
+                        <th>Caract. Especiales</th>
+                        <th>Nulos / Vacíos</th>
+                        <th>Anomalía Largo (EAN)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left;"><strong>CPRODUCTO</strong></td>
+                        <td class="warning">7998</td>
+                        <td class="critical">7998</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CPRODUCTOEQUIV</strong></td>
+                        <td class="warning">7998</td>
+                        <td class="critical">7998</td>
+                        <td class="ok">0</td>
+                        <td class="critical">3801</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CEQUIVALENCIA</strong></td>
+                        <td class="warning">7998</td>
+                        <td class="critical">7998</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                </tbody></table></div><div class="pais-section"><h2>País: COLOMBIA</h2><h3>Tabla: MAEGC_PRODUCTO</h3><table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Espacios Latentes</th>
+                        <th>Caract. Especiales</th>
+                        <th>Nulos / Vacíos</th>
+                        <th>Anomalía Largo (EAN)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left;"><strong>CPRODUCTO</strong></td>
+                        <td class="warning">1157</td>
+                        <td class="critical">1157</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>DPRODUCTO</strong></td>
+                        <td class="ok">0</td>
+                        <td class="critical">1149</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CLINEA</strong></td>
+                        <td class="ok">0</td>
+                        <td class="critical">9</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CMARCA</strong></td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                </tbody></table><h3>Tabla: MAEGC_PRODUCTOEQUIV</h3><table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Espacios Latentes</th>
+                        <th>Caract. Especiales</th>
+                        <th>Nulos / Vacíos</th>
+                        <th>Anomalía Largo (EAN)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left;"><strong>CPRODUCTO</strong></td>
+                        <td class="warning">3575</td>
+                        <td class="critical">3575</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CPRODUCTOEQUIV</strong></td>
+                        <td class="warning">3575</td>
+                        <td class="critical">3575</td>
+                        <td class="warning">31</td>
+                        <td class="critical">1376</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CEQUIVALENCIA</strong></td>
+                        <td class="warning">3575</td>
+                        <td class="critical">3575</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                </tbody></table></div><div class="pais-section"><h2>País: ECUADOR</h2><h3>Tabla: MAEGC_PRODUCTO</h3><table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Espacios Latentes</th>
+                        <th>Caract. Especiales</th>
+                        <th>Nulos / Vacíos</th>
+                        <th>Anomalía Largo (EAN)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left;"><strong>CPRODUCTO</strong></td>
+                        <td class="warning">413</td>
+                        <td class="critical">413</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>DPRODUCTO</strong></td>
+                        <td class="warning">2</td>
+                        <td class="critical">413</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CLINEA</strong></td>
+                        <td class="warning">3</td>
+                        <td class="critical">10</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CMARCA</strong></td>
+                        <td class="warning">3</td>
+                        <td class="critical">4</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                </tbody></table><h3>Tabla: MAEGC_PRODUCTOEQUIV</h3><table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Espacios Latentes</th>
+                        <th>Caract. Especiales</th>
+                        <th>Nulos / Vacíos</th>
+                        <th>Anomalía Largo (EAN)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left;"><strong>CPRODUCTO</strong></td>
+                        <td class="warning">3477</td>
+                        <td class="critical">3477</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CPRODUCTOEQUIV</strong></td>
+                        <td class="warning">3477</td>
+                        <td class="critical">3477</td>
+                        <td class="warning">105</td>
+                        <td class="critical">1716</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CEQUIVALENCIA</strong></td>
+                        <td class="warning">3477</td>
+                        <td class="critical">3477</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                </tbody></table></div><div class="pais-section"><h2>País: PERU</h2><h3>Tabla: MAEGC_PRODUCTO</h3><table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Espacios Latentes</th>
+                        <th>Caract. Especiales</th>
+                        <th>Nulos / Vacíos</th>
+                        <th>Anomalía Largo (EAN)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left;"><strong>CPRODUCTO</strong></td>
+                        <td class="warning">790</td>
+                        <td class="critical">790</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>DPRODUCTO</strong></td>
+                        <td class="ok">0</td>
+                        <td class="critical">790</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CLINEA</strong></td>
+                        <td class="warning">30</td>
+                        <td class="critical">43</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CMARCA</strong></td>
+                        <td class="warning">30</td>
+                        <td class="critical">32</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                </tbody></table><h3>Tabla: MAEGC_PRODUCTOEQUIV</h3><table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Espacios Latentes</th>
+                        <th>Caract. Especiales</th>
+                        <th>Nulos / Vacíos</th>
+                        <th>Anomalía Largo (EAN)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left;"><strong>CPRODUCTO</strong></td>
+                        <td class="warning">5966</td>
+                        <td class="critical">5966</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CPRODUCTOEQUIV</strong></td>
+                        <td class="warning">5954</td>
+                        <td class="critical">5966</td>
+                        <td class="warning">15</td>
+                        <td class="critical">3044</td>
+                    </tr>
+                
+                    <tr>
+                        <td style="text-align:left;"><strong>CEQUIVALENCIA</strong></td>
+                        <td class="warning">5966</td>
+                        <td class="critical">5966</td>
+                        <td class="ok">0</td>
+                        <td class="ok">0</td>
+                    </tr>
+                </tbody></table></div>
+        </div>
+    </body>
+    </html>
+    

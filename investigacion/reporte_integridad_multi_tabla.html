@@ -1,0 +1,270 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Auditoría de Integridad Multi-Tabla (EAN, Línea, Marca)</title>
+        <style>
+            body { font-family: sans-serif; background: #f4f7f6; padding: 20px; }
+            .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 30px; }
+            h1, h2 { color: #2c3e50; }
+            table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+            th, td { padding: 10px; border: 1px solid #ddd; text-align: center; }
+            th { background: #34495e; color: white; }
+            .ok { color: green; font-weight: bold; }
+            .missing { color: red; font-weight: bold; }
+            .total-destacado { font-size: 1.1em; background: #ffffd1; }
+        </style>
+    </head>
+    <body>
+        <h1>Auditoría de Integridad Multi-Tabla</h1>
+        <p>Reporte generado el 2026-03-19 18:49:39. Analiza la disponibilidad de relaciones mandatorias en el SP de Productos.</p>
+    
+        <div class="card">
+            <h2>País: CHILE</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto Activo</th>
+                        <th>Estado EAN</th>
+                        <th>Estado Línea</th>
+                        <th>Estado Marca</th>
+                        <th>Cantidad Productos</th>
+                    </tr>
+                </thead>
+                <tbody>
+        
+                <tr>
+                    <td>SÍ</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">509</td>
+                </tr>
+            
+                <tr>
+                    <td>SÍ</td>
+                    <td class="ok">OK</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">5</td>
+                </tr>
+            
+                <tr>
+                    <td>SÍ</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">723</td>
+                </tr>
+            
+                <tr>
+                    <td>SÍ</td>
+                    <td class="missing">MISSING</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">4</td>
+                </tr>
+            
+                <tr>
+                    <td>NO</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">27</td>
+                </tr>
+            
+                <tr>
+                    <td>NO</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">180</td>
+                </tr>
+            </tbody></table></div>
+        <div class="card">
+            <h2>País: COLOMBIA</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto Activo</th>
+                        <th>Estado EAN</th>
+                        <th>Estado Línea</th>
+                        <th>Estado Marca</th>
+                        <th>Cantidad Productos</th>
+                    </tr>
+                </thead>
+                <tbody>
+        
+                <tr>
+                    <td>SÍ</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">711</td>
+                </tr>
+            
+                <tr>
+                    <td>SÍ</td>
+                    <td class="ok">OK</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">9</td>
+                </tr>
+            
+                <tr>
+                    <td>SÍ</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">426</td>
+                </tr>
+            
+                <tr>
+                    <td>NO</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">6</td>
+                </tr>
+            
+                <tr>
+                    <td>NO</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">4</td>
+                </tr>
+            </tbody></table></div>
+        <div class="card">
+            <h2>País: ECUADOR</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto Activo</th>
+                        <th>Estado EAN</th>
+                        <th>Estado Línea</th>
+                        <th>Estado Marca</th>
+                        <th>Cantidad Productos</th>
+                    </tr>
+                </thead>
+                <tbody>
+        
+                <tr>
+                    <td>SÍ</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">318</td>
+                </tr>
+            
+                <tr>
+                    <td>SÍ</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="missing">MISSING</td>
+                    <td class="total-destacado">1</td>
+                </tr>
+            
+                <tr>
+                    <td>SÍ</td>
+                    <td class="ok">OK</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">9</td>
+                </tr>
+            
+                <tr>
+                    <td>SÍ</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">16</td>
+                </tr>
+            
+                <tr>
+                    <td>NO</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">18</td>
+                </tr>
+            
+                <tr>
+                    <td>NO</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">31</td>
+                </tr>
+            
+                <tr>
+                    <td>NO</td>
+                    <td class="missing">MISSING</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">1</td>
+                </tr>
+            </tbody></table></div>
+        <div class="card">
+            <h2>País: PERU</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto Activo</th>
+                        <th>Estado EAN</th>
+                        <th>Estado Línea</th>
+                        <th>Estado Marca</th>
+                        <th>Cantidad Productos</th>
+                    </tr>
+                </thead>
+                <tbody>
+        
+                <tr>
+                    <td>SÍ</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">50</td>
+                </tr>
+            
+                <tr>
+                    <td>SÍ</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="missing">MISSING</td>
+                    <td class="total-destacado">1</td>
+                </tr>
+            
+                <tr>
+                    <td>SÍ</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">116</td>
+                </tr>
+            
+                <tr>
+                    <td>SÍ</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="missing">MISSING</td>
+                    <td class="total-destacado">1</td>
+                </tr>
+            
+                <tr>
+                    <td>NO</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">14</td>
+                </tr>
+            
+                <tr>
+                    <td>NO</td>
+                    <td class="missing">MISSING</td>
+                    <td class="ok">OK</td>
+                    <td class="ok">OK</td>
+                    <td class="total-destacado">28</td>
+                </tr>
+            </tbody></table></div></body></html>

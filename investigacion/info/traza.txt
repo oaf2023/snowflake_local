@@ -1,0 +1,17 @@
+Trazabilidad por Stored Procedure (qué consume cada uno)
+
+* `usp_CuentaContraloriaMACROS` → `uvwLOC_GL20000_GL30000`, `GL00100`
+* `uspGC_ListarDiferenciaPreciosMACROS` → `movGC_CENCOSUDDiferenciaPrecios`, `movGC_VtDocumentoVtaCab`, `movGC_VtDocumentoVtaDet`
+* `uspGC_ListarClientesMACROS` → `RM00101`, `RM00106`
+* `uspGC_ListarFillRateXClienteProductoMACROS` → `movGC_VtDocumentoVtaCab`, `movGC_VtDocumentoVtaDet`, `MAEGC_PRODUCTO`, `MAEGC_MARCA`
+* `uspGC_ListarProductoDetalladoMACROS` → `maeGC_Producto`, `maeGC_Linea`, `maeGC_Marca`, `maeGC_ProductoEquiv`
+* `uspGC_ListarStockXAlmacenLoteMACROS` → `maeGC_CFParametro`, `maeGC_InvAlmacen`, `movGC_InvAlmacenXLote`, `maeGC_Producto`, `maeGC_ProductoEquiv`
+* `uspGC_ObtenerPrecioListaMACROS` → `maeGC_CfListaPrecioCab`, `maeGC_CfListaPrecioDet`, `RM00101`, `maeGC_Producto`
+* `usp_ReporteCarteraMACROS` → `RM20101`, `RM00101`, `RM40401`
+* `uspLOC_RptLibroDiarioMACROS` → `uvwLOC_GL20000_GL30000`, `GL00100`
+* `uspLOC_RptLibroMayorMACROS` → `uvwLOC_GL20000_GL30000`, `uvwLOC_GL11110_GL11111`, `GL00100`
+* `uspGC_RptReporteUnicoDeVentasMACROS` → `movGC_DocumentoxDistribucion`, `movGC_vtDocumentoVtaCab`, `movGC_vtDocumentoVtaDet`, `RM00101`, `RM00201`, `maeGC_cfEstado`, `maeGC_cfTipoDocumento`, `maeGC_cfConcepto`, `maeGC_cfParametro`, `maeGC_Producto`, `maeGC_Marca` + `dbo.ufnMensajeError`
+* `uspGC_RptReporteUnicoDeVentasMercadoMACROS` → `movGC_InvAjusteCab`, `movGC_InvAjusteDet`, `movGC_InvAjusteLoteDet`, `maeGC_Producto`, `maeGC_Marca` + `dbo.ufnMensajeError`
+* `uspGC_RptReporteUnicoDeVentasSellinMACROS` → `movGC_DocumentoxDistribucion`, `movGC_vtDocumentoVtaCab`, `movGC_vtDocumentoVtaDet`, `RM00101`, `RM00201`, `maeGC_cfEstado`, `maeGC_cfTipoDocumento`, `maeGC_cfConcepto`, `maeGC_cfParametro`, `maeGC_Producto`, `maeGC_Marca`, `maeGC_ProductoEquiv` + `dbo.ufnMensajeError`
+
+

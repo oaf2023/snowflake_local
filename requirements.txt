@@ -1,0 +1,12 @@
+streamlit==1.54.0
+snowflake-connector-python==3.7.0
+snowflake-snowpark-python==1.45.0
+pandas==2.1.4
+pyodbc==5.1.0
+pymssql==2.2.8
+sqlalchemy>=2.0.35,<2.1
+python-dotenv==1.0.0
+tenacity==8.2.3
+pyarrow==14.0.2
+python-docx==1.1.0
+playwright==1.50.0

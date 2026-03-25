@@ -1,0 +1,97 @@
+============================================================================
+  AUDITORÍA DE DEPENDENCIAS SP — COLOMBIA
+  GENOMMA LAB LATAM Data Platform
+  Ejecutado: 2026-02-25 13-16-49
+============================================================================
+  Servidor  : IBMSQLN1\DynamicsColombia
+  Base datos: GPCOP
+  Driver    : pyodbc
+  Versión   : 10.50.6000.34
+  Collation : SQL_Latin1_General_CP1_CI_AS
+  Tiempo    : 12.0s
+----------------------------------------------------------------------------
+  Cobertura : 26/28 objects (93%)  |  Faltantes: 2
+----------------------------------------------------------------------------
+
+  CHECKLIST DE OBJETOS
+----------------------------------------------------------------------------
+  #    OBJETO                                   TIPO       ESTADO   ESQUEMA           FILAS  CREADO
+----------------------------------------------------------------------------
+  1    GL00100                                  TABLA      ✅ OK    dbo               1,056  2013-11-11
+  2    RM00101                                  TABLA      ✅ OK    dbo                 469  2013-11-11
+  3    RM00106                                  TABLA      ✅ OK    dbo                 242  2013-11-11
+  4    RM00201                                  TABLA      ✅ OK    dbo                  10  2013-11-11
+  5    RM20101                                  TABLA      ✅ OK    dbo             306,882  2013-11-11
+  6    RM40401                                  TABLA      ✅ OK    dbo                   9  2013-11-11
+  7    maeGC_CFParametro                        TABLA      ✅ OK    dbo                   6  2013-11-11
+  8    maeGC_cfConcepto                         TABLA      ✅ OK    dbo                 182  2014-04-24
+  9    maeGC_cfEstado                           TABLA      ✅ OK    dbo                  23  2013-11-11
+  10   maeGC_cfTipoDocumento                    TABLA      ✅ OK    dbo                  16  2013-11-11
+  11   maeGC_InvAlmacen                         TABLA      ✅ OK    dbo                  37  2013-11-11
+  12   maeGC_Linea                              TABLA      ✅ OK    dbo                  12  2013-11-11
+  13   maeGC_Marca                              TABLA      ✅ OK    dbo                  50  2013-11-11
+  14   maeGC_Producto                           TABLA      ✅ OK    dbo               1,154  2024-11-07
+  15   maeGC_ProductoEquiv                      TABLA      ✅ OK    dbo               3,567  2016-01-19
+  16   maeGC_CfListaPrecioCab                   TABLA      ✅ OK    dbo               2,299  2013-11-11
+  17   maeGC_CfListaPrecioDet                   TABLA      ✅ OK    dbo         205,995,696  2013-11-11
+  18   movGC_CENCOSUDDiferenciaPrecios          TABLA      ❌ FALTA —                     N/A  —
+  19   movGC_DocumentoxDistribucion             TABLA      ✅ OK    dbo           1,848,316  2013-11-11
+  20   movGC_InvAlmacenXLote                    TABLA      ✅ OK    dbo             134,838  2024-11-07
+  21   movGC_InvAjusteCab                       TABLA      ✅ OK    dbo               9,629  2016-01-18
+  22   movGC_InvAjusteDet                       TABLA      ✅ OK    dbo              41,503  2014-02-18
+  23   movGC_InvAjusteLoteDet                   TABLA      ✅ OK    dbo             127,604  2013-11-11
+  24   movGC_VtDocumentoVtaCab                  TABLA      ✅ OK    dbo             383,878  2014-04-24
+  25   movGC_VtDocumentoVtaDet                  TABLA      ✅ OK    dbo           6,096,862  2014-03-06
+  26   uvwLOC_GL20000_GL30000                   VISTA      ✅ OK    dbo                   N/A  2014-02-28
+  27   uvwLOC_GL11110_GL11111                   VISTA      ❌ FALTA —                     N/A  —
+  28   ufnMensajeError                          FUNCION    ✅ OK    dbo                   N/A  2014-02-12
+
+----------------------------------------------------------------------------
+  TRAZABILIDAD: STORED PROCEDURES  (11/13 listos)
+----------------------------------------------------------------------------
+
+  ✅  usp_CuentaContraloriaMACROS
+       Deps: 2/2 presentes
+
+  ❌  uspGC_ListarDiferenciaPreciosMACROS
+       Deps: 2/3 presentes
+       ✗ FALTA: movGC_CENCOSUDDiferenciaPrecios
+
+  ✅  uspGC_ListarClientesMACROS
+       Deps: 2/2 presentes
+
+  ✅  uspGC_ListarFillRateXClienteProductoMACROS
+       Deps: 4/4 presentes
+
+  ✅  uspGC_ListarProductoDetalladoMACROS
+       Deps: 4/4 presentes
+
+  ✅  uspGC_ListarStockXAlmacenLoteMACROS
+       Deps: 5/5 presentes
+
+  ✅  uspGC_ObtenerPrecioListaMACROS
+       Deps: 4/4 presentes
+
+  ✅  usp_ReporteCarteraMACROS
+       Deps: 3/3 presentes
+
+  ✅  uspLOC_RptLibroDiarioMACROS
+       Deps: 2/2 presentes
+
+  ❌  uspLOC_RptLibroMayorMACROS
+       Deps: 2/3 presentes
+       ✗ FALTA: uvwLOC_GL11110_GL11111
+
+  ✅  uspGC_RptReporteUnicoDeVentasMACROS
+       Deps: 12/12 presentes
+
+  ✅  uspGC_RptReporteUnicoDeVentasMercadoMACROS
+       Deps: 6/6 presentes
+
+  ✅  uspGC_RptReporteUnicoDeVentasSellinMACROS
+       Deps: 13/13 presentes
+
+
+============================================================================
+  FIN DEL REPORTE
+============================================================================

@@ -1,0 +1,261 @@
+<!--
+Nombre: SnowflakeDataFactory_Documentation.html
+Fecha: 22 de mayo de 2024
+Utilidad: Dashboard interactivo de documentación para el Pipeline ETL Multi-País.
+Uso: Este archivo centraliza la información del Manual de Usuario de Snowflake Data Factory. 
+Proporciona una visualización rápida de capas (LND, STG, CNS), funciones de agentes y 
+configuraciones técnicas para el equipo de Ciencia de Datos.
+Resultado: Interfaz web responsiva con tarjetas informativas y navegación intuitiva.
+-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snowflake Data Factory - Manual Interactivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        .card-hover:hover { transform: translateY(-5px); transition: all 0.3s ease; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .layer-lnd { border-left: 5px solid #94a3b8; }
+        .layer-stg { border-left: 5px solid #3b82f6; }
+        .layer-cns { border-left: 5px solid #10b981; }
+        .gradient-bg { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header / Hero -->
+    <header class="gradient-bg text-white py-12 px-6 shadow-xl">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div>
+                <h1 class="text-4xl font-bold tracking-tight mb-2">SNOWFLAKE DATA FACTORY</h1>
+                <p class="text-slate-400 text-lg">Manual de Usuario | Pipeline ETL Multi-País</p>
+                <div class="flex gap-2 mt-4">
+                    <span class="bg-blue-600/20 text-blue-400 px-3 py-1 rounded-full text-xs font-semibold border border-blue-500/30">CHILE</span>
+                    <span class="bg-yellow-600/20 text-yellow-400 px-3 py-1 rounded-full text-xs font-semibold border border-yellow-500/30">COLOMBIA</span>
+                    <span class="bg-red-600/20 text-red-400 px-3 py-1 rounded-full text-xs font-semibold border border-red-500/30">ECUADOR</span>
+                    <span class="bg-white/10 text-white px-3 py-1 rounded-full text-xs font-semibold border border-white/20">PERU</span>
+                </div>
+            </div>
+            <div class="hidden md:block text-right">
+                <div class="text-sm text-slate-400">Versión App: 1.54.0</div>
+                <div class="text-sm text-slate-400">Tecnología: Streamlit + Snowpark</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto py-10 px-6">
+        
+        <!-- Arquitectura de Capas -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+                Arquitectura del Data Warehouse
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm layer-lnd card-hover">
+                    <h3 class="text-lg font-bold text-slate-600 mb-2">LND (Landing)</h3>
+                    <p class="text-sm text-slate-500 italic mb-4">"Aterrizaje de datos crudos"</p>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-start gap-2"><span>•</span> Ingesta directa desde SQL Server.</li>
+                        <li class="flex items-start gap-2"><span>•</span> Datos en formato original (Raw).</li>
+                        <li class="flex items-start gap-2"><span>•</span> Punto de entrada del pipeline.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm layer-stg card-hover">
+                    <h3 class="text-lg font-bold text-blue-600 mb-2">STG (Staging)</h3>
+                    <p class="text-sm text-slate-500 italic mb-4">"Limpieza y Normalización"</p>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-start gap-2"><span>•</span> Aplicación de reglas DQ.</li>
+                        <li class="flex items-start gap-2"><span>•</span> Tratamiento de signos (Devoluciones).</li>
+                        <li class="flex items-start gap-2"><span>•</span> Tipado de datos uniforme.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm layer-cns card-hover">
+                    <h3 class="text-lg font-bold text-emerald-600 mb-2">CNS (Consumo)</h3>
+                    <p class="text-sm text-slate-500 italic mb-4">"Analítica y Reportes"</p>
+                    <ul class="text-sm space-y-2">
+                        <li class="flex items-start gap-2"><span>•</span> Optimizado para consultas.</li>
+                        <li class="flex items-start gap-2"><span>•</span> Generación de reportes Snowpark.</li>
+                        <li class="flex items-start gap-2"><span>•</span> Tablas maestras consolidadas.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Agentes del Sistema -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewbox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                </svg>
+                Agentes del Sistema
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- ETLAgent -->
+                <div class="bg-slate-800 text-white p-5 rounded-xl card-hover">
+                    <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+                    </div>
+                    <h4 class="font-bold text-lg mb-1">ETLAgent</h4>
+                    <p class="text-xs text-slate-400 mb-3">Módulo: <code>ajuste/agents.py</code></p>
+                    <p class="text-sm text-slate-300">Orquesta la extracción de SQL Server y carga hacia Snowflake LND/STG.</p>
+                </div>
+                <!-- DQAgent -->
+                <div class="bg-slate-800 text-white p-5 rounded-xl card-hover">
+                    <div class="w-10 h-10 bg-emerald-500 rounded-lg flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </div>
+                    <h4 class="font-bold text-lg mb-1">DQAgent</h4>
+                    <p class="text-xs text-slate-400 mb-3">Data Quality</p>
+                    <p class="text-sm text-slate-300">Valida nulos, duplicados e integridad referencial en memoria (Pandas).</p>
+                </div>
+                <!-- NovedadesAgent -->
+                <div class="bg-slate-800 text-white p-5 rounded-xl card-hover">
+                    <div class="w-10 h-10 bg-amber-500 rounded-lg flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+                    </div>
+                    <h4 class="font-bold text-lg mb-1">NovedadesAgent</h4>
+                    <p class="text-xs text-slate-400 mb-3">Monitoring</p>
+                    <p class="text-sm text-slate-300">Rastrea cambios recientes, inserciones y actualizaciones en documentos clave.</p>
+                </div>
+                <!-- ConnectionAgent -->
+                <div class="bg-slate-800 text-white p-5 rounded-xl card-hover">
+                    <div class="w-10 h-10 bg-indigo-500 rounded-lg flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" /></svg>
+                    </div>
+                    <h4 class="font-bold text-lg mb-1">ConnAgent</h4>
+                    <p class="text-xs text-slate-400 mb-3">Infraestructura</p>
+                    <p class="text-sm text-slate-300">Gestiona sesiones sin cache y reintentos automáticos (Backoff exponencial).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Funcionalidades Clave -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <!-- Columna Izquierda: Operaciones -->
+            <div class="space-y-6">
+                <h2 class="text-2xl font-bold flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>
+                    Operaciones de Pipeline
+                </h2>
+                
+                <div class="bg-white p-6 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-700 mb-4 flex items-center justify-between">
+                        Carga de Datos
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">TAB: DESCARGA</span>
+                    </h4>
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold">1</div>
+                            <div>
+                                <p class="font-semibold text-sm">Modo Incremental</p>
+                                <p class="text-xs text-slate-500 italic">Ideal para DocumentoVtaCab/Det por volumen.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold">2</div>
+                            <div>
+                                <p class="font-semibold text-sm">Carga Full (Truncate)</p>
+                                <p class="text-xs text-slate-500 italic">Recomendado para Maestros (RM00101, PRODUCTOEQUIV).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-700 mb-4 flex items-center justify-between">
+                        Calidad de Datos (DQ)
+                        <span class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px]">SIDEBAR: VERIFICADOR</span>
+                    </h4>
+                    <p class="text-sm text-slate-600 mb-4 font-medium">El verificador de duplicados permite:</p>
+                    <div class="grid grid-cols-2 gap-2 text-xs">
+                        <div class="bg-slate-50 p-2 rounded">✓ Comparación por Clave de Negocio</div>
+                        <div class="bg-slate-50 p-2 rounded">✓ Comparación por Hash MD5 de fila</div>
+                        <div class="bg-slate-50 p-2 rounded">✓ Log automático en DQ_DUPLICADOS_LOG</div>
+                        <div class="bg-slate-50 p-2 rounded">✓ Selección Multi-País / Multi-Capa</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Stack Tecnológico y Config -->
+            <div class="space-y-6">
+                <h2 class="text-2xl font-bold flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewbox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+                    Especificaciones Técnicas
+                </h2>
+
+                <div class="bg-indigo-50 p-6 rounded-xl border border-indigo-100">
+                    <h4 class="font-bold text-indigo-900 mb-3 text-sm">Configuración .env</h4>
+                    <div class="bg-slate-900 rounded-lg p-4 text-xs font-mono text-blue-300 leading-relaxed overflow-x-auto">
+                        SF_ACCOUNT=mi_cuenta.snowflakecomputing.com<br>
+                        SF_USER=data_user@empresa.com<br>
+                        SF_PASSWORD=**********<br>
+                        SF_WAREHOUSE=COMPUTE_WH<br>
+                        SQLSERVER_HOST=192.168.1.10
+                    </div>
+                    <p class="text-[10px] text-indigo-600 mt-2">⚠ Nunca subir el archivo .env a control de versiones.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-slate-200">
+                    <h4 class="font-bold text-slate-700 mb-4 text-sm">Dependencias Críticas</h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-600">Streamlit (UI Framework)</span>
+                            <span class="font-semibold">1.54.0</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-600">Snowpark Python (Engine)</span>
+                            <span class="font-semibold">1.45.0</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-600">Snowflake Connector</span>
+                            <span class="font-semibold">3.7.0</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-slate-600">PyODBC / Pymssql</span>
+                            <span class="font-semibold">5.1.0 / 2.2.8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Glosario Rápido -->
+        <section class="bg-slate-100 p-8 rounded-2xl">
+            <h2 class="text-xl font-bold mb-6">Glosario de Términos</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="p-4 bg-white rounded-lg shadow-sm">
+                    <p class="font-bold text-blue-600 text-xs mb-1">CAB</p>
+                    <p class="text-[11px] text-slate-500">DocumentoVtaCab: Tabla de cabeceras de venta.</p>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-sm">
+                    <p class="font-bold text-blue-600 text-xs mb-1">DET</p>
+                    <p class="text-[11px] text-slate-500">DocumentoVtaDet: Detalle de líneas de venta.</p>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-sm">
+                    <p class="font-bold text-red-600 text-xs mb-1">DV</p>
+                    <p class="text-[11px] text-slate-500">Devolución: Se multiplica por -1 en el pipeline.</p>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-sm">
+                    <p class="font-bold text-emerald-600 text-xs mb-1">Snowpark</p>
+                    <p class="text-[11px] text-slate-500">Código Python ejecutado nativamente en Snowflake.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 py-10 px-6 text-center">
+        <p class="text-sm">Snowflake Data Factory - Equipo de Ciencia de Datos Latam</p>
+        <p class="text-[10px] mt-2">© 2024 Genomma Lab. Documentación técnica generada a partir del Manual de Usuario v1.0.</p>
+    </footer>
+
+</body>
+</html>
